@@ -28,6 +28,7 @@ import 'package:shafeea/core/network/network_info_impl.dart' as _i428;
 import 'package:shafeea/core/services/device_info_service.dart' as _i222;
 import 'package:shafeea/core/services/dummy_push_notification_service_impl.dart'
     as _i975;
+import 'package:shafeea/core/services/mushaf_sync_listener.dart' as _i59;
 import 'package:shafeea/core/services/push_notification_service.dart' as _i228;
 import 'package:shafeea/features/app/cubit/app_setup_cubit.dart' as _i478;
 import 'package:shafeea/features/auth/data/datasources/auth_local_data_source.dart'
@@ -35,11 +36,11 @@ import 'package:shafeea/features/auth/data/datasources/auth_local_data_source.da
 import 'package:shafeea/features/auth/data/datasources/auth_local_data_source_impl.dart'
     as _i1018;
 import 'package:shafeea/features/auth/data/datasources/auth_remote_data_source.dart'
-    as _i672;
+    as _i673;
 import 'package:shafeea/features/auth/data/datasources/auth_remote_data_source_impl.dart'
     as _i287;
 import 'package:shafeea/features/auth/data/repositories_impl/auth_repository_impl.dart'
-    as _i950;
+    as _i951;
 import 'package:shafeea/features/auth/domain/repositories/auth_repository.dart'
     as _i424;
 import 'package:shafeea/features/auth/domain/usecases/auth_check_username_usecase.dart'
@@ -61,7 +62,7 @@ import 'package:shafeea/features/auth/domain/usecases/login_usecase.dart'
 import 'package:shafeea/features/auth/domain/usecases/logout_usecase.dart'
     as _i871;
 import 'package:shafeea/features/auth/domain/usecases/register_student_usecase.dart'
-    as _i268;
+    as _i269;
 import 'package:shafeea/features/auth/domain/usecases/resend_verification_usecase.dart'
     as _i334;
 import 'package:shafeea/features/auth/domain/usecases/switch_user_usecase.dart'
@@ -76,6 +77,10 @@ import 'package:shafeea/features/daily_tracking/data/datasources/tracking_local_
     as _i1022;
 import 'package:shafeea/features/daily_tracking/data/datasources/tracking_local_data_source_impl.dart'
     as _i348;
+import 'package:shafeea/features/daily_tracking/data/datasources/tracking_remote_data_source.dart'
+    as _i239;
+import 'package:shafeea/features/daily_tracking/data/datasources/tracking_remote_data_source_impl.dart'
+    as _i46;
 import 'package:shafeea/features/daily_tracking/data/repositories/quran_repository_impl.dart'
     as _i210;
 import 'package:shafeea/features/daily_tracking/data/repositories/tracking_repository_impl.dart'
@@ -87,7 +92,7 @@ import 'package:shafeea/features/daily_tracking/domain/repositories/tracking_rep
 import 'package:shafeea/features/daily_tracking/domain/usecases/generate_follow_up_report_use_case.dart'
     as _i268;
 import 'package:shafeea/features/daily_tracking/domain/usecases/get_all_mistakes.dart'
-    as _i500;
+    as _i501;
 import 'package:shafeea/features/daily_tracking/domain/usecases/get_error_analysis_chart_data.dart'
     as _i618;
 import 'package:shafeea/features/daily_tracking/domain/usecases/get_mistakes_ayahs.dart'
@@ -121,7 +126,7 @@ import 'package:shafeea/features/home/data/datasources/student_remote_data_sourc
 import 'package:shafeea/features/home/data/repositories_impl/student_repository_impl.dart'
     as _i408;
 import 'package:shafeea/features/home/data/services/student_sync_service.dart'
-    as _i331;
+    as _i332;
 import 'package:shafeea/features/home/data/services/student_sync_service_impl.dart'
     as _i148;
 import 'package:shafeea/features/home/domain/repositories/student_repository.dart'
@@ -161,7 +166,7 @@ import 'package:shafeea/features/settings/domain/usecases/get_settings.dart'
 import 'package:shafeea/features/settings/domain/usecases/get_terms_of_use_usecase.dart'
     as _i830;
 import 'package:shafeea/features/settings/domain/usecases/get_user_profile.dart'
-    as _i117;
+    as _i118;
 import 'package:shafeea/features/settings/domain/usecases/import_follow_up_reports_usecase.dart'
     as _i204;
 import 'package:shafeea/features/settings/domain/usecases/save_theme.dart'
@@ -280,18 +285,16 @@ extension GetItInjectableX on _i174.GetIt {
         authLocalDataSource: gh<_i234.AuthLocalDataSource>(),
       ),
     );
-    gh.factory<_i8.QuranReaderBloc>(
-      () => blocModule.quranReaderBloc(
-        gh<_i359.GetSurahsList>(),
-        gh<_i1010.GetMistakesAyahs>(),
-        gh<_i331.GetPageData>(),
-      ),
-    );
     gh.lazySingleton<_i1022.TrackingLocalDataSource>(
       () => _i348.TrackingLocalDataSourceImpl(
         gh<_i396.AppDatabase>(),
         gh<_i750.QuranLocalDataSource>(),
         gh<_i234.AuthLocalDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i239.TrackingRemoteDataSource>(
+      () => _i46.TrackingRemoteDataSourceImpl(
+        apiConsumer: gh<_i733.ApiConsumer>(),
       ),
     );
     gh.lazySingleton<_i341.TrackingRepository>(
@@ -305,8 +308,16 @@ extension GetItInjectableX on _i174.GetIt {
         apiConsumer: gh<_i733.ApiConsumer>(),
       ),
     );
-    gh.lazySingleton<_i672.AuthRemoteDataSource>(
+    gh.lazySingleton<_i673.AuthRemoteDataSource>(
       () => _i287.AuthRemoteDataSourceImpl(gh<_i733.ApiConsumer>()),
+    );
+    gh.factoryParam<_i8.QuranReaderBloc, _i59.MushafSyncListener?, dynamic>(
+      (mushafSyncListener, _) => blocModule.quranReaderBloc(
+        gh<_i359.GetSurahsList>(),
+        gh<_i1010.GetMistakesAyahs>(),
+        gh<_i331.GetPageData>(),
+        mushafSyncListener,
+      ),
     );
     gh.lazySingleton<_i268.GenerateFollowUpReportUseCase>(
       () => _i268.GenerateFollowUpReportUseCase(
@@ -314,8 +325,8 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i799.FollowUpReportFactory>(),
       ),
     );
-    gh.lazySingleton<_i500.GetAllMistakes>(
-      () => _i500.GetAllMistakes(gh<_i341.TrackingRepository>()),
+    gh.lazySingleton<_i501.GetAllMistakes>(
+      () => _i501.GetAllMistakes(gh<_i341.TrackingRepository>()),
     );
     gh.lazySingleton<_i618.GetErrorAnalysisChartData>(
       () => _i618.GetErrorAnalysisChartData(gh<_i341.TrackingRepository>()),
@@ -330,7 +341,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i587.SaveTaskProgress>(
       () => _i587.SaveTaskProgress(gh<_i341.TrackingRepository>()),
     );
-    gh.lazySingleton<_i331.StudentSyncService>(
+    gh.lazySingleton<_i332.StudentSyncService>(
       () => _i148.StudentSyncServiceImpl(
         remoteDataSource: gh<_i183.StudentRemoteDataSource>(),
         localDataSource: gh<_i155.StudentLocalDataSource>(),
@@ -350,7 +361,7 @@ extension GetItInjectableX on _i174.GetIt {
         localDataSource: gh<_i155.StudentLocalDataSource>(),
         trackingLocalDataSource: gh<_i1022.TrackingLocalDataSource>(),
         remoteDataSource: gh<_i183.StudentRemoteDataSource>(),
-        syncService: gh<_i331.StudentSyncService>(),
+        syncService: gh<_i332.StudentSyncService>(),
       ),
     );
     gh.lazySingleton<_i356.GetLatestPolicyUseCase>(
@@ -359,8 +370,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i24.GetSettings>(
       () => _i24.GetSettings(gh<_i844.SettingsRepository>()),
     );
-    gh.lazySingleton<_i117.GetUserProfile>(
-      () => _i117.GetUserProfile(gh<_i844.SettingsRepository>()),
+    gh.lazySingleton<_i118.GetUserProfile>(
+      () => _i118.GetUserProfile(gh<_i844.SettingsRepository>()),
     );
     gh.lazySingleton<_i1062.SaveTheme>(
       () => _i1062.SaveTheme(gh<_i844.SettingsRepository>()),
@@ -375,8 +386,8 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i957.UpdateUserProfile(gh<_i844.SettingsRepository>()),
     );
     gh.lazySingleton<_i424.AuthRepository>(
-      () => _i950.AuthRepositoryImpl(
-        remoteDataSource: gh<_i672.AuthRemoteDataSource>(),
+      () => _i951.AuthRepositoryImpl(
+        remoteDataSource: gh<_i673.AuthRemoteDataSource>(),
         localDataSource: gh<_i234.AuthLocalDataSource>(),
         studentLocalDataSource: gh<_i155.StudentLocalDataSource>(),
         deviceInfoService: gh<_i222.DeviceInfoService>(),
@@ -386,8 +397,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i1045.GetAllUsersUseCase>(
       () => _i1045.GetAllUsersUseCase(gh<_i424.AuthRepository>()),
     );
-    gh.lazySingleton<_i268.RegisterStudentUseCase>(
-      () => _i268.RegisterStudentUseCase(gh<_i424.AuthRepository>()),
+    gh.lazySingleton<_i269.RegisterStudentUseCase>(
+      () => _i269.RegisterStudentUseCase(gh<_i424.AuthRepository>()),
     );
     gh.lazySingleton<_i741.SwitchUserUseCase>(
       () => _i741.SwitchUserUseCase(gh<_i424.AuthRepository>()),
@@ -418,7 +429,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i820.TrackingSessionBloc>(
       () => blocModule.trackingSession(
         gh<_i949.GetOrCreateTodayTrackingDetails>(),
-        gh<_i500.GetAllMistakes>(),
+        gh<_i501.GetAllMistakes>(),
         gh<_i268.GenerateFollowUpReportUseCase>(),
         gh<_i587.SaveTaskProgress>(),
         gh<_i692.SaveDraftMistakesUseCase>(),
@@ -478,7 +489,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1062.SaveTheme>(),
         gh<_i256.SetNotificationsPreference>(),
         gh<_i892.SetAnalyticsPreference>(),
-        gh<_i117.GetUserProfile>(),
+        gh<_i118.GetUserProfile>(),
         gh<_i957.UpdateUserProfile>(),
         gh<_i356.GetLatestPolicyUseCase>(),
         gh<_i204.ImportFollowUpReportsUseCase>(),
@@ -497,7 +508,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i960.ChangePasswordUseCase>(),
         gh<_i1045.GetAllUsersUseCase>(),
         gh<_i741.SwitchUserUseCase>(),
-        gh<_i268.RegisterStudentUseCase>(),
+        gh<_i269.RegisterStudentUseCase>(),
         gh<_i334.ResendVerificationEmailUseCase>(),
         gh<_i822.SuggestUsernameUseCase>(),
         gh<_i1032.CheckUsernameUseCase>(),

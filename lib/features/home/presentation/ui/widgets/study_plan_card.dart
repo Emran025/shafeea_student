@@ -77,7 +77,9 @@ class _StudyPlanCardState extends State<StudyPlanCard> {
                         : AppColors.mediumDark,
                   ),
                   children: [
-                    _buildTableHeader(L10nStrings.AppStrings.recitationTypeHeader),
+                    _buildTableHeader(
+                      L10nStrings.AppStrings.recitationTypeHeader,
+                    ),
                     _buildTableHeader(L10nStrings.AppStrings.unitHeader),
                     _buildTableHeader(L10nStrings.AppStrings.quantityHeader),
                   ],

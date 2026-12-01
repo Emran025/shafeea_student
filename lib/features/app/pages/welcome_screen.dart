@@ -65,7 +65,9 @@ class WelcomeScreen extends StatelessWidget {
                       ),
                       SizedBox(height: 16),
                       Text(
-                        L10nStrings.AppStrings.integratedEducationPlatformDescription,
+                        L10nStrings
+                            .AppStrings
+                            .integratedEducationPlatformDescription,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 16,

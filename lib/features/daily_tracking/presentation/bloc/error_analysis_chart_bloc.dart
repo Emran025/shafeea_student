@@ -23,17 +23,12 @@ class ErrorAnalysisChartBloc
   ) async {
     emit(ErrorAnalysisChartLoading());
     final result = await getErrorAnalysisChartData(
-      GetErrorAnalysisChartDataParams(
-        filter: event.filter,
-      ),
+      GetErrorAnalysisChartDataParams(filter: event.filter),
     );
     result.fold(
       (failure) => emit(ErrorAnalysisChartError(message: failure.toString())),
       (chartData) => emit(
-        ErrorAnalysisChartLoaded(
-          chartData: chartData,
-          filter: event.filter,
-        ),
+        ErrorAnalysisChartLoaded(chartData: chartData, filter: event.filter),
       ),
     );
   }
@@ -43,11 +38,7 @@ class ErrorAnalysisChartBloc
     Emitter<ErrorAnalysisChartState> emit,
   ) async {
     if (state is ErrorAnalysisChartLoaded) {
-      add(
-        LoadErrorAnalysisChartData(
-          filter: event.filter,
-        ),
-      );
+      add(LoadErrorAnalysisChartData(filter: event.filter));
     }
   }
 }

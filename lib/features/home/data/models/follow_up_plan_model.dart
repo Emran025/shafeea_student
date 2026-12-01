@@ -147,7 +147,10 @@ final class FollowUpPlanModel {
       'name': 'خطة المتابعة الافتراضية',
       'description': 'خطة التقدم الشخصية للطالب',
       'start_date': DateTime.now().toIso8601String().substring(0, 10),
-      'end_date': DateTime.now().add(const Duration(days: 365)).toIso8601String().substring(0, 10),
+      'end_date': DateTime.now()
+          .add(const Duration(days: 365))
+          .toIso8601String()
+          .substring(0, 10),
       'has_memorization': hasMemorization,
       'memorization_unit_id': memorizationUnitId,
       'memorization_amount': memorizationAmount,

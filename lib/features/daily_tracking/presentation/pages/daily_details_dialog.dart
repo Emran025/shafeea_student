@@ -98,9 +98,19 @@ class DailyDetailsDialog extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(child: _buildDetailColumn(L10nStrings.AppStrings.fromLabel, fromDetail)),
+            Expanded(
+              child: _buildDetailColumn(
+                L10nStrings.AppStrings.fromLabel,
+                fromDetail,
+              ),
+            ),
             VerticalDivider(color: AppColors.accent70),
-            Expanded(child: _buildDetailColumn(L10nStrings.AppStrings.toLabel, toDetail)),
+            Expanded(
+              child: _buildDetailColumn(
+                L10nStrings.AppStrings.toLabel,
+                toDetail,
+              ),
+            ),
           ],
         ),
         // عرض الملاحظات إن وجدت
@@ -131,9 +141,18 @@ class DailyDetailsDialog extends StatelessWidget {
             color: AppColors.lightCream70,
           ),
         ),
-        _buildDetailRow(L10nStrings.AppStrings.surahLabel, detail.fromSurahName),
-        _buildDetailRow(L10nStrings.AppStrings.pageLabel, detail.fromPage.toString()),
-        _buildDetailRow(L10nStrings.AppStrings.ayahLabel, detail.fromAyah.toString()),
+        _buildDetailRow(
+          L10nStrings.AppStrings.surahLabel,
+          detail.fromSurahName,
+        ),
+        _buildDetailRow(
+          L10nStrings.AppStrings.pageLabel,
+          detail.fromPage.toString(),
+        ),
+        _buildDetailRow(
+          L10nStrings.AppStrings.ayahLabel,
+          detail.fromAyah.toString(),
+        ),
       ],
     );
   }

@@ -5,7 +5,8 @@ import 'package:shafeea/shared/themes/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ShorebirdUpdateService {
-  static final ShorebirdUpdateService _instance = ShorebirdUpdateService._internal();
+  static final ShorebirdUpdateService _instance =
+      ShorebirdUpdateService._internal();
   factory ShorebirdUpdateService() => _instance;
   ShorebirdUpdateService._internal();
 
@@ -49,7 +50,10 @@ class ShorebirdUpdateService {
         backgroundColor: AppColors.accent,
         content: Text(
           'تم تنزيل تحديث جديد. يرجى إعادة التشغيل لتطبيقه.',
-          style: GoogleFonts.cairo(color: AppColors.lightCream, fontWeight: FontWeight.bold),
+          style: GoogleFonts.cairo(
+            color: AppColors.lightCream,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         actions: [
           TextButton(

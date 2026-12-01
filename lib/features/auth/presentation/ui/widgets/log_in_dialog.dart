@@ -28,11 +28,11 @@ class _LoginDialogState extends State<LoginDialog> {
   void _submitLogin() {
     if (_formKey.currentState!.validate()) {
       context.read<AuthBloc>().add(
-            LogInRequested(
-              logIn: _loginController.text.trim(),
-              password: _passwordController.text,
-            ),
-          );
+        LogInRequested(
+          logIn: _loginController.text.trim(),
+          password: _passwordController.text,
+        ),
+      );
     }
   }
 
@@ -47,8 +47,8 @@ class _LoginDialogState extends State<LoginDialog> {
           content: Text(
             L10nStrings.AppStrings.pleaseEnterEmailFirst,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onError,
-                ),
+              color: Theme.of(context).colorScheme.onError,
+            ),
           ),
           backgroundColor: Theme.of(context).colorScheme.error,
         ),
@@ -68,8 +68,8 @@ class _LoginDialogState extends State<LoginDialog> {
               content: Text(
                 state.failure?.message ?? L10nStrings.AppStrings.loginFailed,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Theme.of(context).colorScheme.onError,
-                    ),
+                  color: Theme.of(context).colorScheme.onError,
+                ),
               ),
               backgroundColor: Theme.of(context).colorScheme.error,
             ),
@@ -80,10 +80,11 @@ class _LoginDialogState extends State<LoginDialog> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                state.successEntity?.message ?? L10nStrings.AppStrings.passwordResetLinkSent,
+                state.successEntity?.message ??
+                    L10nStrings.AppStrings.passwordResetLinkSent,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Theme.of(context).colorScheme.onPrimary,
-                    ),
+                  color: Theme.of(context).colorScheme.onPrimary,
+                ),
               ),
               backgroundColor: Theme.of(context).colorScheme.primary,
             ),
@@ -92,10 +93,11 @@ class _LoginDialogState extends State<LoginDialog> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                state.forgetPasswordFailure?.message ?? L10nStrings.AppStrings.failedToSendResetLink,
+                state.forgetPasswordFailure?.message ??
+                    L10nStrings.AppStrings.failedToSendResetLink,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Theme.of(context).colorScheme.onError,
-                    ),
+                  color: Theme.of(context).colorScheme.onError,
+                ),
               ),
               backgroundColor: Theme.of(context).colorScheme.error,
             ),
@@ -104,9 +106,7 @@ class _LoginDialogState extends State<LoginDialog> {
       },
       child: Dialog(
         backgroundColor: Theme.of(context).colorScheme.background,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: Form(
@@ -120,8 +120,8 @@ class _LoginDialogState extends State<LoginDialog> {
                   child: Text(
                     L10nStrings.AppStrings.signIn,
                     style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                          color: Theme.of(context).colorScheme.onBackground,
-                        ),
+                      color: Theme.of(context).colorScheme.onBackground,
+                    ),
                   ),
                 ),
                 SizedBox(height: 24),
@@ -130,8 +130,10 @@ class _LoginDialogState extends State<LoginDialog> {
                 Text(
                   L10nStrings.AppStrings.emailOrUsername,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: Theme.of(context).colorScheme.onBackground.withOpacity(0.87),
-                      ),
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.onBackground.withOpacity(0.87),
+                  ),
                 ),
                 SizedBox(height: 8),
                 TextFormField(
@@ -141,14 +143,20 @@ class _LoginDialogState extends State<LoginDialog> {
                   decoration: InputDecoration(
                     hintText: L10nStrings.AppStrings.enterEmailOrUsername2,
                     hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.onBackground.withOpacity(0.54),
-                        ),
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.onBackground.withOpacity(0.54),
+                    ),
                     prefixIcon: Icon(
                       Icons.person_outline,
-                      color: Theme.of(context).colorScheme.onBackground.withOpacity(0.54),
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.onBackground.withOpacity(0.54),
                     ),
                     filled: true,
-                    fillColor: Theme.of(context).colorScheme.surface.withOpacity(0.7),
+                    fillColor: Theme.of(
+                      context,
+                    ).colorScheme.surface.withOpacity(0.7),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide.none,
@@ -167,8 +175,10 @@ class _LoginDialogState extends State<LoginDialog> {
                 Text(
                   L10nStrings.AppStrings.password,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: Theme.of(context).colorScheme.onBackground.withOpacity(0.87),
-                      ),
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.onBackground.withOpacity(0.87),
+                  ),
                 ),
                 SizedBox(height: 8),
                 TextFormField(
@@ -178,16 +188,24 @@ class _LoginDialogState extends State<LoginDialog> {
                   decoration: InputDecoration(
                     hintText: L10nStrings.AppStrings.enterPassword,
                     hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.onBackground.withOpacity(0.54),
-                        ),
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.onBackground.withOpacity(0.54),
+                    ),
                     prefixIcon: Icon(
                       Icons.lock_outline,
-                      color: Theme.of(context).colorScheme.onBackground.withOpacity(0.54),
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.onBackground.withOpacity(0.54),
                     ),
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                        color: Theme.of(context).colorScheme.onBackground.withOpacity(0.54),
+                        _obscurePassword
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onBackground.withOpacity(0.54),
                       ),
                       onPressed: () {
                         setState(() {
@@ -196,7 +214,9 @@ class _LoginDialogState extends State<LoginDialog> {
                       },
                     ),
                     filled: true,
-                    fillColor: Theme.of(context).colorScheme.surface.withOpacity(0.7),
+                    fillColor: Theme.of(
+                      context,
+                    ).colorScheme.surface.withOpacity(0.7),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide.none,
@@ -234,8 +254,11 @@ class _LoginDialogState extends State<LoginDialog> {
                         ),
                         Text(
                           L10nStrings.AppStrings.rememberPassword,
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: Theme.of(context).colorScheme.onBackground.withOpacity(0.87),
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onBackground.withOpacity(0.87),
                               ),
                         ),
                       ],
@@ -247,9 +270,9 @@ class _LoginDialogState extends State<LoginDialog> {
                       child: Text(
                         L10nStrings.AppStrings.forgotPasswordQuestion,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: Theme.of(context).colorScheme.primary,
-                              decoration: TextDecoration.underline,
-                            ),
+                          color: Theme.of(context).colorScheme.primary,
+                          decoration: TextDecoration.underline,
+                        ),
                       ),
                     ),
                   ],
@@ -260,14 +283,18 @@ class _LoginDialogState extends State<LoginDialog> {
                 BlocBuilder<AuthBloc, AuthState>(
                   builder: (context, state) {
                     final isLoading = state.status == LogInStatus.loading;
-                    
+
                     return SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
                         onPressed: isLoading ? null : _submitLogin,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Theme.of(context).colorScheme.primary,
-                          foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                          backgroundColor: Theme.of(
+                            context,
+                          ).colorScheme.primary,
+                          foregroundColor: Theme.of(
+                            context,
+                          ).colorScheme.onPrimary,
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -287,8 +314,11 @@ class _LoginDialogState extends State<LoginDialog> {
                               )
                             : Text(
                                 L10nStrings.AppStrings.signIn,
-                                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                      color: Theme.of(context).colorScheme.onPrimary,
+                                style: Theme.of(context).textTheme.titleLarge
+                                    ?.copyWith(
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onPrimary,
                                       fontWeight: FontWeight.bold,
                                     ),
                               ),
@@ -304,9 +334,13 @@ class _LoginDialogState extends State<LoginDialog> {
                   child: OutlinedButton(
                     onPressed: () => Navigator.of(context).pop(false),
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: Theme.of(context).colorScheme.onBackground,
+                      foregroundColor: Theme.of(
+                        context,
+                      ).colorScheme.onBackground,
                       side: BorderSide(
-                        color: Theme.of(context).colorScheme.onBackground.withOpacity(0.26),
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onBackground.withOpacity(0.26),
                       ),
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
@@ -316,8 +350,8 @@ class _LoginDialogState extends State<LoginDialog> {
                     child: Text(
                       L10nStrings.AppStrings.cancel,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            color: Theme.of(context).colorScheme.onBackground,
-                          ),
+                        color: Theme.of(context).colorScheme.onBackground,
+                      ),
                     ),
                   ),
                 ),

@@ -31,13 +31,13 @@ class FaqModel extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        question,
-        answer,
-        viewCount,
-        isActive,
-        displayOrder,
-      ];
+    id,
+    question,
+    answer,
+    viewCount,
+    isActive,
+    displayOrder,
+  ];
 }
 
 @JsonSerializable()

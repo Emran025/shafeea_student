@@ -33,8 +33,7 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
         return Theme(
           data: Theme.of(context).copyWith(
             timePickerTheme: TimePickerThemeData(
-              backgroundColor:
-                  isDark ? AppColors.mediumDark : Colors.white,
+              backgroundColor: isDark ? AppColors.mediumDark : Colors.white,
               hourMinuteTextColor: colorScheme.onSurface,
               dialHandColor: colorScheme.primary,
               dialBackgroundColor: isDark
@@ -131,10 +130,7 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
-            borderSide: BorderSide(
-              color: colorScheme.primary,
-              width: 1.8,
-            ),
+            borderSide: BorderSide(color: colorScheme.primary, width: 1.8),
           ),
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 16,

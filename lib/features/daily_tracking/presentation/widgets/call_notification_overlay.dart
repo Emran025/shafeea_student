@@ -31,7 +31,7 @@ class CallNotificationOverlay extends StatelessWidget {
                 color: Colors.black26,
                 blurRadius: 10,
                 offset: Offset(0, 4),
-              )
+              ),
             ],
           ),
           child: Row(
@@ -44,7 +44,10 @@ class CallNotificationOverlay extends StatelessWidget {
                   children: [
                     Text(
                       L10nStrings.AppStrings.incomingCall,
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
                     ),
                     Text(L10nStrings.AppStrings.interactiveRecitationSession),
                   ],

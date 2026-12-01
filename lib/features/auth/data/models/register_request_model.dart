@@ -14,8 +14,8 @@ import 'student_applicant_model.dart';
 /// that the authentication endpoint expects.
 
 final class RegisterRequestModel {
-final 
-StudentApplicantModel applicantInfo;
+  final StudentApplicantModel applicantInfo;
+
   /// The encapsulated device context information.
   final DeviceInfoModel deviceInfo;
 

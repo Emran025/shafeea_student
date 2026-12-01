@@ -6,6 +6,7 @@ import 'package:shafeea/shared/themes/app_theme.dart';
 
 import '../../../../../shared/widgets/custom_button.dart';
 import '../../bloc/auth_bloc.dart';
+
 // import '../../../../../core/constants/app_colors.dart';
 
 class ForgetPasswordScreen extends StatefulWidget {
@@ -158,7 +159,9 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(
-                                      L10nStrings.AppStrings.passwordResetLinkSentToEmail,
+                                      L10nStrings
+                                          .AppStrings
+                                          .passwordResetLinkSentToEmail,
                                     ),
                                   ),
                                 );

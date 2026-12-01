@@ -49,5 +49,5 @@ abstract class TrackingLocalDataSource {
     required ChartFilter filter,
   });
 
-  Future<void> saveDraftMistakes({ required List<MistakeModel> mistakes});
+  Future<void> saveDraftMistakes({required List<MistakeModel> mistakes});
 }

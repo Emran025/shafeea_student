@@ -106,7 +106,9 @@ class _StudyHalaqaCardState extends State<StudyHalaqaCard> {
                       onPressed: () {
                         // onPressed!();
                       },
-                      child: StatusTag(lable: L10nStrings.AppStrings.detailsLabel2),
+                      child: StatusTag(
+                        lable: L10nStrings.AppStrings.detailsLabel2,
+                      ),
                     ),
                     IconButton(
                       icon: Icon(Icons.more_vert, color: AppColors.lightCream),

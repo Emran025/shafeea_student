@@ -4,8 +4,8 @@ import 'package:injectable/injectable.dart';
 import '../../../../core/entities/success_entity.dart';
 import '../../../../core/error/failures.dart';
 import '../repositories/auth_repository.dart';
-@lazySingleton
 
+@lazySingleton
 class ChangePasswordUseCase {
   final AuthRepository repository;
 

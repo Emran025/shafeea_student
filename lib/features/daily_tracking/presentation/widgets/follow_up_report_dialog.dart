@@ -188,7 +188,11 @@ class _FollowUpReportDialogState extends State<FollowUpReportDialog> {
               InkWell(
                 onTap: () => _showDailyDetails(report),
 
-                child: StatusTag(lable: L10nStrings.AppStrings.detailsLabel, fontSize: 10, radius: 8),
+                child: StatusTag(
+                  lable: L10nStrings.AppStrings.detailsLabel,
+                  fontSize: 10,
+                  radius: 8,
+                ),
               ),
               // Text(
               //   "تقييم السلوك: ${report.behaviourAssessment.toStringAsFixed(1)} / 5",

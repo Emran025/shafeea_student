@@ -102,7 +102,7 @@ class PrivacyPolicyEntity {
   @override
   int get hashCode {
     const listEquals = ListEquality();
-    
+
     return version.hashCode ^
         lastUpdated.hashCode ^
         listEquals.hash(summary) ^
@@ -127,16 +127,10 @@ class SectionEntity {
   final String content;
 
   /// Creates a constant, immutable instance of a [SectionEntity].
-  const SectionEntity({
-    required this.title,
-    required this.content,
-  });
+  const SectionEntity({required this.title, required this.content});
 
   /// Creates a new [SectionEntity] instance with updated fields.
-  SectionEntity copyWith({
-    String? title,
-    String? content,
-  }) {
+  SectionEntity copyWith({String? title, String? content}) {
     return SectionEntity(
       title: title ?? this.title,
       content: content ?? this.content,
@@ -149,10 +143,10 @@ class SectionEntity {
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-  
+
     return other is SectionEntity &&
-      other.title == title &&
-      other.content == content;
+        other.title == title &&
+        other.content == content;
   }
 
   @override

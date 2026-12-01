@@ -40,7 +40,7 @@ class DatabaseConstants {
   // --- Common Column Names ---
   String get colId => 'id';
   String get colCreatedAt => 'created_at';
-  
+
   // --- Page Bookmarks Columns ---
   String get colPageNum => 'page_number';
   String get colSurahName => 'surah_name';
@@ -48,7 +48,8 @@ class DatabaseConstants {
   // --- Ayah Bookmarks Columns ---
   String get colSurahNumber => 'surah_number';
   String get colAyahNumber => 'ayah_number';
-  String get colAyahUQNumber => 'ayah_uq_number'; // Unique number across the entire Quran
+  String get colAyahUQNumber =>
+      'ayah_uq_number'; // Unique number across the entire Quran
 }
 
 /// Holds keys for data stored in `SharedPreferences`.
@@ -63,7 +64,7 @@ class CacheConstants {
 /// Holds constant values for animations, such as durations.
 class AnimationConstants {
   const AnimationConstants();
-  
+
   Duration get defaultDuration => const Duration(milliseconds: 300);
   Duration get longDuration => const Duration(milliseconds: 500);
 }

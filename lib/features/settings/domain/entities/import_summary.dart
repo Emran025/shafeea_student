@@ -38,6 +38,10 @@ class ImportSummary extends Equatable {
   }
 
   @override
-  List<Object?> get props =>
-      [totalRows, successfulRows, failedRows, errorMessages];
+  List<Object?> get props => [
+    totalRows,
+    successfulRows,
+    failedRows,
+    errorMessages,
+  ];
 }

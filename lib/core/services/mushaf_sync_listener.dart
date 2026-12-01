@@ -5,9 +5,10 @@ import 'websocket_service.dart';
 class MushafSyncListener {
   final WebSocketService _wsService;
   StreamSubscription? _subscription;
-  
+
   // Stream to emit error marking events to the UI/BLoC
-  final _errorMarkController = StreamController<Map<String, dynamic>>.broadcast();
+  final _errorMarkController =
+      StreamController<Map<String, dynamic>>.broadcast();
   Stream<Map<String, dynamic>> get onErrorMarked => _errorMarkController.stream;
 
   MushafSyncListener(this._wsService);

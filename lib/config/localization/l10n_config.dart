@@ -30,7 +30,7 @@ final class L10nConfig {
     Locale('ar'), // Arabic
     // Add other supported locales here in the future, e.g., Locale('en'),
   ];
-  
+
   /// A convenience getter for the default locale of the app.
   static Locale get defaultLocale => supportedLocales.first;
 }

@@ -1,8 +1,7 @@
-
 import 'student_summary_entity.dart';
 import 'follow_up_report_entity.dart';
 
-class FollowUpReportBundleEntity  {
+class FollowUpReportBundleEntity {
   final List<FollowUpReportEntity> followUpReports;
   final StudentSummaryEntity summary;
 
@@ -10,5 +9,4 @@ class FollowUpReportBundleEntity  {
     required this.followUpReports,
     required this.summary,
   });
-
 }

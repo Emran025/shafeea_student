@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 /// The concrete implementation of [TrackingRemoteDataSource].
 /// This class communicates with the remote API using the provided [ApiConsumer].
 /// Its primary responsibilities are to format request data, call the appropriate

@@ -15,7 +15,7 @@ class AppSetupCubit extends Cubit<AppStatus> {
     try {
       // 1. We no longer need allReady(), as we are controlling the sequence.
       // await sl.allReady(); // <-- REMOVE THIS LINE
-      
+
       // 2. Explicitly initialize the database.
       // This call will force the singleton to be created and the DB to be opened.
       await sl<AppDatabase>().database;
@@ -27,11 +27,9 @@ class AppSetupCubit extends Cubit<AppStatus> {
 
       emit(AppStatus.ready);
       print("AppStatus emitted: ready");
-
     } catch (e) {
       print("Initialization Error: $e");
       emit(AppStatus.error);
     }
   }
 }
-

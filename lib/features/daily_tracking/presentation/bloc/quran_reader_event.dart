@@ -20,6 +20,7 @@ class PageDataRequested extends QuranReaderEvent {
   @override
   List<Object> get props => [pageNumber];
 }
+
 /// Event dispatched when the user navigates to a new page.
 class MistakesAyahsRequested extends QuranReaderEvent {
   final List<int> mistakes;

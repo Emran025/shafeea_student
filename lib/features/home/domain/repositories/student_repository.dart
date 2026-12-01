@@ -44,5 +44,7 @@ abstract interface class StudentRepository {
   Future<Either<Failure, ImportSummary>> importFollowUpReports({
     required ImportConfig config,
   });
-  Future<Either<Failure, FollowUpPlanEntity>> saveLocalPlan(FollowUpPlanEntity plan);
+  Future<Either<Failure, FollowUpPlanEntity>> saveLocalPlan(
+    FollowUpPlanEntity plan,
+  );
 }

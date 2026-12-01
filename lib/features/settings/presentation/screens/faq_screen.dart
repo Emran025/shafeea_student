@@ -44,7 +44,9 @@ class _FaqScreenState extends State<FaqScreen> {
                   ),
                 );
               },
-              child: StatusTag(lable: L10nStrings.AppStrings.requestSupportTagLabel),
+              child: StatusTag(
+                lable: L10nStrings.AppStrings.requestSupportTagLabel,
+              ),
             ),
           ],
         ),
@@ -81,9 +83,7 @@ class _FaqScreenState extends State<FaqScreen> {
                 if (state.faqs.isNotEmpty) {
                   return _buildFaqList(context, state.faqs, false);
                 }
-                return Center(
-                  child: Text(L10nStrings.AppStrings.noFaqsFound),
-                );
+                return Center(child: Text(L10nStrings.AppStrings.noFaqsFound));
             }
           }
           return Center(child: CircularProgressIndicator());

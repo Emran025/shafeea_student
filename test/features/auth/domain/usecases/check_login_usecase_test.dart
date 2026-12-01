@@ -31,7 +31,7 @@ void main() {
       // Arrange
       when(
         () => mockAuthRepository.getUserProfile(),
-      ).thenAnswer((_) async =>  Right(tUser));
+      ).thenAnswer((_) async => Right(tUser));
 
       // Act
       final result = await useCase();

@@ -22,7 +22,12 @@ class ChartFilter extends Equatable {
   });
 
   @override
-  List<Object?> get props => [dimension, timePeriod, quantityUnit, trackingType];
+  List<Object?> get props => [
+    dimension,
+    timePeriod,
+    quantityUnit,
+    trackingType,
+  ];
 
   /// دالة مساعدة لإنشاء نسخة معدلة من الفلتر
   ChartFilter copyWith({

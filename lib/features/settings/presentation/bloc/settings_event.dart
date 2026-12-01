@@ -54,10 +54,6 @@ class UpdateProfileRequested extends SettingsEvent {
   List<Object> get props => [userProfile];
 }
 
-
-
-
-
 /// in the repository layer.
 class LoadPrivacyPolicy extends SettingsEvent {}
 

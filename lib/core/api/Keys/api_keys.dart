@@ -1,6 +1,5 @@
 class ConstantsKeys {
-  static const String baseUrl =
-      "http://192.168.124.7/shafeea/public/api/v1/";
+  static const String baseUrl = "http://192.168.124.7/shafeea/public/api/v1/";
 }
 
 abstract class ConstantsKey {

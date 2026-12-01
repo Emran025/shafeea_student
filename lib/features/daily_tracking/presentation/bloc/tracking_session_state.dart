@@ -4,7 +4,6 @@ enum FollowUpReportStatus { initial, loading, success, failure }
 
 // The state of the current recitation tracking session.
 class TrackingSessionState extends Equatable {
-  
   final TrackingType currentTaskType;
 
   // The key is now the domain TrackingType from your core models,
@@ -30,7 +29,7 @@ class TrackingSessionState extends Equatable {
     this.historicalMistakes = const [], // Initialize as empty map
     this.historicalMistakesStatus = DataStatus.initial,
 
-        // New
+    // New
     this.followUpReportStatus = FollowUpReportStatus.initial,
     this.followUpReport,
     this.followUpReportFailure,
@@ -50,7 +49,7 @@ class TrackingSessionState extends Equatable {
     String? errorMessage,
     List<Mistake>? historicalMistakes,
     DataStatus? historicalMistakesStatus,
-        // New
+    // New
     FollowUpReportStatus? followUpReportStatus,
     Failure? followUpReportFailure,
     FollowUpReportBundleEntity? followUpReport,
@@ -64,7 +63,7 @@ class TrackingSessionState extends Equatable {
       historicalMistakes: historicalMistakes ?? this.historicalMistakes,
       historicalMistakesStatus:
           historicalMistakesStatus ?? this.historicalMistakesStatus,
-                // New
+      // New
       followUpReportStatus: followUpReportStatus ?? this.followUpReportStatus,
       followUpReport: followUpReport ?? this.followUpReport,
       followUpReportFailure: clearFollowUpReportFailure
@@ -82,7 +81,7 @@ class TrackingSessionState extends Equatable {
     historicalMistakes,
     historicalMistakesStatus,
 
-        followUpReportStatus,
+    followUpReportStatus,
     followUpReport,
     followUpReportFailure,
   ];

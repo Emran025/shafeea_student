@@ -43,5 +43,5 @@ class GetAllMistakesParams extends Equatable {
   });
 
   @override
-  List<Object?> get props => [ type, fromPage, toPage];
+  List<Object?> get props => [type, fromPage, toPage];
 }

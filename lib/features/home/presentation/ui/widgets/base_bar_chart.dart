@@ -151,8 +151,16 @@ class _BaseBarChartState extends State<BaseBarChart> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           _buildMiniStat(L10nStrings.AppStrings.averageLabel, "$avrage", ''),
-          _buildMiniStat(L10nStrings.AppStrings.highestValueLabel, "${maxPoint.value}", minPoint.label),
-          _buildMiniStat(L10nStrings.AppStrings.lowestValueLabel, "${minPoint.value}", maxPoint.label),
+          _buildMiniStat(
+            L10nStrings.AppStrings.highestValueLabel,
+            "${maxPoint.value}",
+            minPoint.label,
+          ),
+          _buildMiniStat(
+            L10nStrings.AppStrings.lowestValueLabel,
+            "${minPoint.value}",
+            maxPoint.label,
+          ),
         ],
       ),
     );

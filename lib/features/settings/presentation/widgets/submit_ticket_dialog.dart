@@ -55,7 +55,8 @@ class _SubmitTicketDialogState extends State<SubmitTicketDialog> {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(
-                  state.error?.message ?? L10nStrings.AppStrings.ticketSubmissionFailed,
+                  state.error?.message ??
+                      L10nStrings.AppStrings.ticketSubmissionFailed,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: Theme.of(context).colorScheme.onError,
                   ),

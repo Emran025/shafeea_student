@@ -11,7 +11,6 @@ enum StudentUpsertStatus { initial, submitting, success, failure }
 enum PlanForTheDayStatus { initial, loading, success, failure }
 
 final class StudentState extends Equatable {
-
   // --- Details State Properties (New) ---
   final StudentInfoStatus detailsStatus;
   final StudentInfoEntity? selectedStudent;
@@ -71,8 +70,9 @@ final class StudentState extends Equatable {
       // New
       detailsStatus: detailsStatus ?? this.detailsStatus,
       selectedStudent: selectedStudent ?? this.selectedStudent,
-      detailsFailure:
-          clearDetailsFailure ? null : detailsFailure ?? this.detailsFailure,
+      detailsFailure: clearDetailsFailure
+          ? null
+          : detailsFailure ?? this.detailsFailure,
 
       // New
       submissionStatus: submissionStatus ?? this.submissionStatus,
@@ -81,8 +81,9 @@ final class StudentState extends Equatable {
           : submissionFailure ?? this.submissionFailure,
       // New
       upsertStatus: upsertStatus ?? this.upsertStatus,
-      upsertFailure:
-          clearUpsertFailure ? null : upsertFailure ?? this.upsertFailure,
+      upsertFailure: clearUpsertFailure
+          ? null
+          : upsertFailure ?? this.upsertFailure,
       planForTheDayStatus: planForTheDayStatus ?? this.planForTheDayStatus,
       planForTheDay: planForTheDay ?? this.planForTheDay,
       planForTheDayFailure: clearPlanForTheDayFailure
@@ -93,16 +94,15 @@ final class StudentState extends Equatable {
 
   @override
   List<Object?> get props => [
-        detailsStatus,
-        selectedStudent,
-        detailsFailure,
-        submissionStatus,
-        submissionFailure,
-        upsertStatus,
-        upsertFailure,
-        planForTheDayStatus,
-        planForTheDay,
-        planForTheDayFailure,
-      ];
+    detailsStatus,
+    selectedStudent,
+    detailsFailure,
+    submissionStatus,
+    submissionFailure,
+    upsertStatus,
+    upsertFailure,
+    planForTheDayStatus,
+    planForTheDay,
+    planForTheDayFailure,
+  ];
 }
-

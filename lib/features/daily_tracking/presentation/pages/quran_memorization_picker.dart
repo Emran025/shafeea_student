@@ -18,11 +18,7 @@ class QuranJuz {
   final int fromPage;
   final int toPage;
 
-  QuranJuz({
-    required this.index,
-    required this.fromPage,
-    required this.toPage,
-  });
+  QuranJuz({required this.index, required this.fromPage, required this.toPage});
 }
 
 /// Represents a single Mushaf page, carrying the surah / ayah context for

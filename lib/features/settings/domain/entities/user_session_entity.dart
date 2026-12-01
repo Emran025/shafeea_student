@@ -2,7 +2,6 @@
 
 import 'package:equatable/equatable.dart';
 
-
 import '../../../auth/domain/entities/device_info_entity.dart'; // Assuming path to your existing DeviceInfoEntity
 
 /// Represents a single, unique user session on a specific device.

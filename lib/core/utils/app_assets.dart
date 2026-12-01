@@ -46,7 +46,8 @@ class SvgAssets {
   String get soraNum => '${AppAssets._baseSvg}/sora_num.svg';
   String get spaceLine => '${AppAssets._baseSvg}/space_line.svg';
   String get theme => '${AppAssets._baseSvg}/theme1.svg';
-  String surahName(int surahNumber) => '${AppAssets._baseSvg}/surah_name/00$surahNumber.svg';
+  String surahName(int surahNumber) =>
+      '${AppAssets._baseSvg}/surah_name/00$surahNumber.svg';
 
   // Banners
   String get surahAyahBanner1 => '${AppAssets._baseSvg}/surah_banner_ayah1.svg';
@@ -70,7 +71,6 @@ class FontAssets {
   String get quran => 'quran';
   String get quran2 => 'quran2';
   String fontName(int pageNumber) => '${AppAssets._baseFonts}$pageNumber';
-
 
   // Add other font families here, e.g., 'uthmanic', 'kufi'
 }

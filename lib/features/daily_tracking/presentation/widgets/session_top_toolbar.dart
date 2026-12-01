@@ -19,10 +19,7 @@ import 'package:shafeea/features/daily_tracking/presentation/pages/student_error
 /// such as saving progress, viewing the task report, and other session-related tools.
 class SessionTopToolbar extends StatelessWidget {
   final VoidCallback onTap;
-  SessionTopToolbar({
-    super.key,
-    required this.onTap,
-  });
+  SessionTopToolbar({super.key, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -72,8 +69,12 @@ class SessionTopToolbar extends StatelessWidget {
                     builder: (context, scrollController) {
                       return StudentErrorAnalysisChart(
                         tile: ChartTile(
-                          title: L10nStrings.AppStrings.studentPerformanceAnalysisTitle,
-                          subTitle: L10nStrings.AppStrings.viewErrorStatisticsSubtitle,
+                          title: L10nStrings
+                              .AppStrings
+                              .studentPerformanceAnalysisTitle,
+                          subTitle: L10nStrings
+                              .AppStrings
+                              .viewErrorStatisticsSubtitle,
                           icon: Icons.bar_chart,
                         ),
                       );

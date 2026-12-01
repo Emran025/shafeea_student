@@ -171,10 +171,7 @@ class QuranLocalDataSourceImpl implements QuranLocalDataSource {
         orderBy: 'AyaNum ASC', // Correct column name for ordering within page
       );
 
-    
-       return AyahModel.fromMap(map.first);
-      
-      
+      return AyahModel.fromMap(map.first);
     } catch (e) {
       throw CacheException(
         message: 'Failed to load ayahs for page $ayahId: ${e.toString()}',
@@ -210,7 +207,9 @@ class QuranLocalDataSourceImpl implements QuranLocalDataSource {
   ///
   /// Unit IDs: 1 = juz, 2 = hizb, 3 = half-hizb, 4 = quarter-hizb, 5 = page.
   @override
-  Future<List<TrackingUnitDetailModel>> getTrackingUnitsByType(int unitId) async {
+  Future<List<TrackingUnitDetailModel>> getTrackingUnitsByType(
+    int unitId,
+  ) async {
     try {
       final db = await database;
       final List<Map<String, dynamic>> maps = await db.rawQuery(

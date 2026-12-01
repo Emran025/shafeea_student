@@ -1,4 +1,3 @@
-
 // lib/core/error/failures.dart
 import 'package:equatable/equatable.dart';
 
@@ -17,10 +16,6 @@ class ErrorModel {
   }
 }
 
-
-
-
-
 /// Represents a general failure in the application.
 ///
 /// This abstract class serves as the base for all specific types of failures
@@ -32,10 +27,7 @@ abstract class Failure extends Equatable {
   // An optional status code, useful for API-related failures.
   final String? statusCode;
 
-  const Failure({
-    required this.message,
-    this.statusCode,
-  });
+  const Failure({required this.message, this.statusCode});
 
   @override
   List<Object?> get props => [message, statusCode];
@@ -46,10 +38,7 @@ abstract class Failure extends Equatable {
 /// This includes issues like corrupted data, malformed JSON, or problems
 /// retrieving data from local storage/database.
 class DataFailure extends Failure {
-  const DataFailure({
-    required super.message,
-    super.statusCode,
-  });
+  const DataFailure({required super.message, super.statusCode});
 
   @override
   String toString() => 'DataFailure: $message (Code: $statusCode)';
@@ -60,10 +49,7 @@ class DataFailure extends Failure {
 /// This includes cases where there's no internet connection or the server
 /// is unreachable.
 class NetworkFailure extends Failure {
-  const NetworkFailure({
-    required super.message,
-    super.statusCode,
-  });
+  const NetworkFailure({required super.message, super.statusCode});
 
   @override
   String toString() => 'NetworkFailure: $message (Code: $statusCode)';
@@ -73,10 +59,7 @@ class NetworkFailure extends Failure {
 ///
 /// This typically corresponds to HTTP errors (e.g., 404, 500) received from an API.
 class ServerFailure extends Failure {
-  const ServerFailure({
-    required super.message,
-    super.statusCode,
-  });
+  const ServerFailure({required super.message, super.statusCode});
 
   @override
   String toString() => 'ServerFailure: $message (Code: $statusCode)';
@@ -86,10 +69,7 @@ class ServerFailure extends Failure {
 ///
 /// This is a fallback for errors that don't fit into other specific categories.
 class UnknownFailure extends Failure {
-  const UnknownFailure({
-    required super.message,
-    super.statusCode,
-  });
+  const UnknownFailure({required super.message, super.statusCode});
 
   @override
   String toString() => 'UnknownFailure: $message (Code: $statusCode)';
@@ -100,10 +80,7 @@ class UnknownFailure extends Failure {
 /// This can be used, for instance, when attempting to read from a database
 /// or cache that hasn't been initialized or contains no data for a given query.
 class CacheFailure extends Failure {
-  const CacheFailure({
-    required super.message,
-    super.statusCode,
-  });
+  const CacheFailure({required super.message, super.statusCode});
 
   @override
   String toString() => 'CacheFailure: $message (Code: $statusCode)';

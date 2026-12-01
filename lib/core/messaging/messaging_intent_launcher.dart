@@ -11,13 +11,14 @@ enum WhatsAppFlavor {
 
   const WhatsAppFlavor(this.packageName);
 
-  String get displayName =>
-      this == standard ? 'واتساب' : 'واتساب للأعمال';
+  String get displayName => this == standard ? 'واتساب' : 'واتساب للأعمال';
 }
 
 /// Opens the platform SMS composer or WhatsApp with pre-filled [text] (offline intent).
 abstract final class MessagingIntentLauncher {
-  static const MethodChannel _channel = MethodChannel('app.shafeea.student/whatsapp_intent');
+  static const MethodChannel _channel = MethodChannel(
+    'app.shafeea.student/whatsapp_intent',
+  );
 
   static Future<bool> openSmsWithBody(String text, {String? phoneNumber}) {
     final uriStr = phoneNumber != null && phoneNumber.trim().isNotEmpty
@@ -51,15 +52,12 @@ abstract final class MessagingIntentLauncher {
         cleanPhone = _formatPhoneNumber(phoneNumber);
       }
 
-      await _channel.invokeMethod(
-        'shareToWhatsApp',
-        {
-          'packageName': flavor.packageName,
-          'phoneNumber': cleanPhone,
-          'message': message,
-          'filePath': fileAbsolutePath,
-        },
-      );
+      await _channel.invokeMethod('shareToWhatsApp', {
+        'packageName': flavor.packageName,
+        'phoneNumber': cleanPhone,
+        'message': message,
+        'filePath': fileAbsolutePath,
+      });
       return true;
     } on PlatformException catch (_) {
       return false;
@@ -68,7 +66,7 @@ abstract final class MessagingIntentLauncher {
 
   static String _formatPhoneNumber(String phoneNumber) {
     var formattedPhone = phoneNumber.replaceAll(RegExp(r'[\+\-\(\)\s]'), '');
-    
+
     // Remove leading '00' for international numbers
     if (formattedPhone.startsWith('00')) {
       return formattedPhone.substring(2);
@@ -79,7 +77,10 @@ abstract final class MessagingIntentLauncher {
       final isoCode = ui.PlatformDispatcher.instance.locale.countryCode;
       if (isoCode != null) {
         final country = countries.firstWhere((c) => c.status == isoCode);
-        defaultDialCode = country.countryCallingCode.replaceAll(RegExp(r'[^0-9]'), '');
+        defaultDialCode = country.countryCallingCode.replaceAll(
+          RegExp(r'[^0-9]'),
+          '',
+        );
       }
     } catch (_) {}
 
@@ -87,7 +88,9 @@ abstract final class MessagingIntentLauncher {
     if (formattedPhone.startsWith('0')) {
       // Most countries use 0 as a trunk prefix for local numbers
       return '$defaultDialCode${formattedPhone.substring(1)}';
-    } else if (formattedPhone.length >= 8 && formattedPhone.length <= 10 && !formattedPhone.startsWith(defaultDialCode)) {
+    } else if (formattedPhone.length >= 8 &&
+        formattedPhone.length <= 10 &&
+        !formattedPhone.startsWith(defaultDialCode)) {
       // Typical length of local numbers without the 0 prefix in Arab countries is 8 to 10 digits
       return '$defaultDialCode$formattedPhone';
     }
@@ -109,15 +112,12 @@ abstract final class MessagingIntentLauncher {
         cleanPhone = _formatPhoneNumber(phoneNumber);
       }
 
-      await _channel.invokeMethod(
-        'shareToWhatsApp',
-        {
-          'packageName': flavor.packageName,
-          'phoneNumber': cleanPhone,
-          'message': text,
-          'filePath': null, // text-only — no file
-        },
-      );
+      await _channel.invokeMethod('shareToWhatsApp', {
+        'packageName': flavor.packageName,
+        'phoneNumber': cleanPhone,
+        'message': text,
+        'filePath': null, // text-only — no file
+      });
       return true;
     } on PlatformException catch (_) {
       return false;
@@ -134,9 +134,7 @@ abstract final class MessagingIntentLauncher {
     final uriStr = formattedPhone.isNotEmpty
         ? 'https://wa.me/$formattedPhone?text=${Uri.encodeComponent(text)}'
         : 'https://wa.me/?text=${Uri.encodeComponent(text)}';
-    final uri = Uri.parse(
-      uriStr,
-    );
+    final uri = Uri.parse(uriStr);
     return launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 }

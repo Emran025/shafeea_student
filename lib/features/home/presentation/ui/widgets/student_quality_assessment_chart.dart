@@ -162,7 +162,12 @@ class _StudentQualityAssessmentChartState
                   label: L10nStrings.AppStrings.timePeriodLabel,
                   value: _currentFilter.timePeriod,
                   items: ['week', 'month', 'quarter', 'year'],
-                  labels: [L10nStrings.AppStrings.weekLabel, L10nStrings.AppStrings.timeRangeMonth, L10nStrings.AppStrings.timeRangeQuarter, L10nStrings.AppStrings.timeRangeYear],
+                  labels: [
+                    L10nStrings.AppStrings.weekLabel,
+                    L10nStrings.AppStrings.timeRangeMonth,
+                    L10nStrings.AppStrings.timeRangeQuarter,
+                    L10nStrings.AppStrings.timeRangeYear,
+                  ],
                   onChanged: (value) {
                     setState(() {
                       _currentFilter = _currentFilter.copyWith(
@@ -181,7 +186,11 @@ class _StudentQualityAssessmentChartState
                   label: L10nStrings.AppStrings.trackingTypeLabel,
                   value: _currentFilter.trackingType,
                   items: ['memorization', 'review', 'recitation'],
-                  labels: [L10nStrings.AppStrings.trackingMemorization, L10nStrings.AppStrings.trackingReview, L10nStrings.AppStrings.trackingRecitation],
+                  labels: [
+                    L10nStrings.AppStrings.trackingMemorization,
+                    L10nStrings.AppStrings.trackingReview,
+                    L10nStrings.AppStrings.trackingRecitation,
+                  ],
                   onChanged: (value) {
                     setState(() {
                       _currentFilter = _currentFilter.copyWith(

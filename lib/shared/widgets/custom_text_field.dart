@@ -82,8 +82,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                     color: colorScheme.onSurface.withOpacity(0.5),
                     size: 20,
                   ),
-                  onPressed: () =>
-                      setState(() => _obscureText = !_obscureText),
+                  onPressed: () => setState(() => _obscureText = !_obscureText),
                 )
               : widget.suffixIcon,
           filled: true,
@@ -103,24 +102,15 @@ class _CustomTextFieldState extends State<CustomTextField> {
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
-            borderSide: BorderSide(
-              color: colorScheme.primary,
-              width: 1.8,
-            ),
+            borderSide: BorderSide(color: colorScheme.primary, width: 1.8),
           ),
           errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
-            borderSide: BorderSide(
-              color: colorScheme.error,
-              width: 1,
-            ),
+            borderSide: BorderSide(color: colorScheme.error, width: 1),
           ),
           focusedErrorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
-            borderSide: BorderSide(
-              color: colorScheme.error,
-              width: 1.8,
-            ),
+            borderSide: BorderSide(color: colorScheme.error, width: 1.8),
           ),
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 16,
@@ -131,7 +121,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
             ? () => widget.onTap!(widget.controller, widget.label)
             : null,
         onSaved: (val) => widget.controller.text = val?.trim() ?? '',
-        validator: widget.validator ??
+        validator:
+            widget.validator ??
             (val) => (val == null || val.isEmpty)
                 ? "حقل ${widget.label} مطلوب"
                 : null,

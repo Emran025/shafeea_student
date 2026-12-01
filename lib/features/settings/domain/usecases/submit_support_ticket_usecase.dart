@@ -15,8 +15,7 @@ class SubmitSupportTicketUseCase
   SubmitSupportTicketUseCase(this.repository);
 
   @override
-  Future<Either<Failure, void>> call(
-      SubmitSupportTicketParams params) async {
+  Future<Either<Failure, void>> call(SubmitSupportTicketParams params) async {
     return await repository.submitSupportTicket(params.ticket);
   }
 }

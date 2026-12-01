@@ -1,21 +1,9 @@
 enum EducationLevel {
-  unknown(
-    0,
-    'لا يستطيع القراءة والكتابة',
-    'Uneducation',
-  ),
+  unknown(0, 'لا يستطيع القراءة والكتابة', 'Uneducation'),
 
-  noFormalEducation(
-    1,
-    'لم يتلق تعليمًا نظاميًا',
-    'No formal education',
-  ),
+  noFormalEducation(1, 'لم يتلق تعليمًا نظاميًا', 'No formal education'),
 
-  primaryEducation(
-    2,
-    'التعليم الابتدائي',
-    'Primary education',
-  ),
+  primaryEducation(2, 'التعليم الابتدائي', 'Primary education'),
 
   lowerSecondaryEducation(
     3,
@@ -23,11 +11,7 @@ enum EducationLevel {
     'Lower secondary education',
   ),
 
-  upperSecondaryEducation(
-    4,
-    'التعليم الثانوي',
-    'Upper secondary education',
-  ),
+  upperSecondaryEducation(4, 'التعليم الثانوي', 'Upper secondary education'),
 
   postsecondaryNonTertiaryEducation(
     5,
@@ -41,33 +25,17 @@ enum EducationLevel {
     'Short-cycle tertiary education',
   ),
 
-  bachelorsDegree(
-    7,
-    'بكالوريوس',
-    "Bachelor's degree",
-  ),
+  bachelorsDegree(7, 'بكالوريوس', "Bachelor's degree"),
 
-  mastersDegree(
-    8,
-    'ماجستير',
-    "Master's degree",
-  ),
+  mastersDegree(8, 'ماجستير', "Master's degree"),
 
-  doctoralDegree(
-    9,
-    'دكتوراه',
-    'Doctoral degree',
-  );
+  doctoralDegree(9, 'دكتوراه', 'Doctoral degree');
 
   final int id;
   final String labelAr;
   final String label;
 
-  const EducationLevel(
-    this.id,
-    this.labelAr,
-    this.label,
-  );
+  const EducationLevel(this.id, this.labelAr, this.label);
 
   /// Find an [EducationLevel] by its database ID.
   static EducationLevel fromId(int id) {

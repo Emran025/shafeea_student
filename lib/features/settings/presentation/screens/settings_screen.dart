@@ -115,9 +115,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 trailing: Icon(Icons.arrow_forward_ios, size: 16),
                 onTap: () {
                   context.read<SettingsBloc>().add(LoadUserProfile());
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => ProfileScreen()),
-                  );
+                  Navigator.of(
+                    context,
+                  ).push(MaterialPageRoute(builder: (_) => ProfileScreen()));
                 },
               ),
             ],

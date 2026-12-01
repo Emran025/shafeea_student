@@ -12,12 +12,20 @@ class StudentsPlanForm extends StatefulWidget {
   final formKey = GlobalKey<FormState>();
   final FollowUpPlanEntity? initialPlan;
 
-  final TextEditingController studyPlanType = TextEditingController(text: L10nStrings.AppStrings.studyPlanTypeDaily);
+  final TextEditingController studyPlanType = TextEditingController(
+    text: L10nStrings.AppStrings.studyPlanTypeDaily,
+  );
 
   final Map<TrackingType, TextEditingController> unitTypeControllers = {
-    TrackingType.memorization: TextEditingController(text: L10nStrings.AppStrings.unitPage),
-    TrackingType.review: TextEditingController(text: L10nStrings.AppStrings.unitPage),
-    TrackingType.recitation: TextEditingController(text: L10nStrings.AppStrings.unitPage),
+    TrackingType.memorization: TextEditingController(
+      text: L10nStrings.AppStrings.unitPage,
+    ),
+    TrackingType.review: TextEditingController(
+      text: L10nStrings.AppStrings.unitPage,
+    ),
+    TrackingType.recitation: TextEditingController(
+      text: L10nStrings.AppStrings.unitPage,
+    ),
   };
   final Map<TrackingType, TextEditingController> quantityControllers = {
     TrackingType.memorization: TextEditingController(),
@@ -141,8 +149,11 @@ class _StudentsPlanFormState extends State<StudentsPlanForm> {
               ),
             )
             .toList(),
-        onChanged: (val) => setState(() => controller.text = val ?? L10nStrings.AppStrings.unitPage),
-        onSaved: (val) => controller.text = val ?? L10nStrings.AppStrings.unitPage,
+        onChanged: (val) => setState(
+          () => controller.text = val ?? L10nStrings.AppStrings.unitPage,
+        ),
+        onSaved: (val) =>
+            controller.text = val ?? L10nStrings.AppStrings.unitPage,
         padding: EdgeInsets.all(0),
         decoration: InputDecoration(
           fillColor: AppColors.lightCream12,

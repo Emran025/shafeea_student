@@ -104,10 +104,7 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
-            borderSide: BorderSide(
-              color: colorScheme.primary,
-              width: 1.8,
-            ),
+            borderSide: BorderSide(color: colorScheme.primary, width: 1.8),
           ),
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 16,

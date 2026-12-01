@@ -11,24 +11,23 @@ import 'package:shafeea/features/daily_tracking/domain/usecases/get_mistakes_aya
 import 'package:shafeea/features/daily_tracking/domain/usecases/get_surahs_list.dart';
 
 class MockGetPageData extends Mock implements GetPageData {}
+
 class MockGetMistakesAyahs extends Mock implements GetMistakesAyahs {}
+
 class MockGetSurahsList extends Mock implements GetSurahsList {}
 
 class MockMushafSyncListener extends Mock implements MushafSyncListener {
-  final StreamController<Map<String, dynamic>> _controller = StreamController.broadcast();
-  
+  final StreamController<Map<String, dynamic>> _controller =
+      StreamController.broadcast();
+
   @override
   Stream<Map<String, dynamic>> get onErrorMarked => _controller.stream;
 
   @override
   void listen() {}
-  
+
   void emitError() {
-    _controller.add({
-      'surah': 1,
-      'ayah': 2,
-      'word_index': 3,
-    });
+    _controller.add({'surah': 1, 'ayah': 2, 'word_index': 3});
   }
 }
 
@@ -53,28 +52,42 @@ void main() {
         getMistakesAyahs: mockGetMistakesAyahs,
         getSurahsList: mockGetSurahsList,
       ),
-      act: (bloc) => bloc.add(const RealTimeErrorMarked(surah: 1, ayah: 2, wordIndex: 3)),
+      act: (bloc) =>
+          bloc.add(const RealTimeErrorMarked(surah: 1, ayah: 2, wordIndex: 3)),
       expect: () => [
-        isA<QuranReaderState>().having((s) => s.mistakesAyahsStatus, 'mistakesAyahsStatus', DataStatus.success)
+        isA<QuranReaderState>().having(
+          (s) => s.mistakesAyahsStatus,
+          'mistakesAyahsStatus',
+          DataStatus.success,
+        ),
       ],
     );
 
-    test('should subscribe to MushafSyncListener and dispatch RealTimeErrorMarked event', () async {
-      final bloc = QuranReaderBloc(
-        getPageData: mockGetPageData,
-        getMistakesAyahs: mockGetMistakesAyahs,
-        getSurahsList: mockGetSurahsList,
-        mushafSyncListener: mockListener,
-      );
+    test(
+      'should subscribe to MushafSyncListener and dispatch RealTimeErrorMarked event',
+      () async {
+        final bloc = QuranReaderBloc(
+          getPageData: mockGetPageData,
+          getMistakesAyahs: mockGetMistakesAyahs,
+          getSurahsList: mockGetSurahsList,
+          mushafSyncListener: mockListener,
+        );
 
-      // We expect the state to eventually change to success
-      expectLater(
-        bloc.stream,
-        emits(isA<QuranReaderState>().having((s) => s.mistakesAyahsStatus, 'mistakesAyahsStatus', DataStatus.success)),
-      );
+        // We expect the state to eventually change to success
+        expectLater(
+          bloc.stream,
+          emits(
+            isA<QuranReaderState>().having(
+              (s) => s.mistakesAyahsStatus,
+              'mistakesAyahsStatus',
+              DataStatus.success,
+            ),
+          ),
+        );
 
-      // Simulate receiving an error from the websocket
-      mockListener.emitError();
-    });
+        // Simulate receiving an error from the websocket
+        mockListener.emitError();
+      },
+    );
   });
 }

@@ -37,6 +37,7 @@ import '../../features/daily_tracking/domain/usecases/get_surahs_list.dart';
 import '../../features/daily_tracking/presentation/bloc/error_analysis_chart_bloc.dart';
 import '../../features/daily_tracking/presentation/bloc/quran_reader_bloc.dart';
 import '../../features/daily_tracking/presentation/bloc/tracking_session_bloc.dart';
+import '../../core/services/mushaf_sync_listener.dart';
 import '../../features/settings/domain/usecases/import_follow_up_reports_usecase.dart';
 import '../../features/settings/domain/usecases/get_latest_policy_usecase.dart';
 import '../../features/settings/domain/usecases/get_settings.dart';
@@ -209,7 +210,6 @@ abstract class BlocModule {
 /// `injectable`. It should be called once in `main.dart` before `runApp`.
 @injectableInit
 Future<void> configureDependencies() => sl.init();
-
 
 // injectable library commands :
 // to refresh do this `flutter pub run build_runner build --delete-conflicting-outputs`

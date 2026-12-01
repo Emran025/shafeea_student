@@ -82,9 +82,15 @@ class _BaseLineChartState extends State<BaseLineChart> {
       children: [
         if (widget.plannedLineColor != null &&
             widget.chartData.plannedData != null)
-          _buildLegendItem(L10nStrings.AppStrings.plannedLabel, widget.plannedLineColor!),
+          _buildLegendItem(
+            L10nStrings.AppStrings.plannedLabel,
+            widget.plannedLineColor!,
+          ),
         SizedBox(width: 24),
-        _buildLegendItem(L10nStrings.AppStrings.actualExecutedLegend, widget.actualLineColor),
+        _buildLegendItem(
+          L10nStrings.AppStrings.actualExecutedLegend,
+          widget.actualLineColor,
+        ),
       ],
     );
   }
@@ -249,12 +255,8 @@ class _BaseLineChartState extends State<BaseLineChart> {
               },
             ),
           ),
-          topTitles: AxisTitles(
-            sideTitles: SideTitles(showTitles: false),
-          ),
-          rightTitles: AxisTitles(
-            sideTitles: SideTitles(showTitles: false),
-          ),
+          topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
+          rightTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
         ),
 
         borderData: FlBorderData(show: false),
@@ -311,9 +313,18 @@ class _BaseLineChartState extends State<BaseLineChart> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        _buildMiniStat(L10nStrings.AppStrings.plannedAverageLabel, '${plannedAverage.toStringAsFixed(1)}'),
-        _buildMiniStat(L10nStrings.AppStrings.actualAverageLabel, '${actualAverage.toStringAsFixed(1)}'),
-        _buildMiniStat(L10nStrings.AppStrings.varianceRateLabel, '${variance.toStringAsFixed(1)}'),
+        _buildMiniStat(
+          L10nStrings.AppStrings.plannedAverageLabel,
+          '${plannedAverage.toStringAsFixed(1)}',
+        ),
+        _buildMiniStat(
+          L10nStrings.AppStrings.actualAverageLabel,
+          '${actualAverage.toStringAsFixed(1)}',
+        ),
+        _buildMiniStat(
+          L10nStrings.AppStrings.varianceRateLabel,
+          '${variance.toStringAsFixed(1)}',
+        ),
       ],
     );
   }

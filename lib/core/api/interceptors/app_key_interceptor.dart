@@ -22,10 +22,7 @@ import 'package:shafeea/core/config/app_config.dart';
 /// without any code changes in controllers, repositories, or use-cases.
 final class AppKeyInterceptor extends Interceptor {
   @override
-  void onRequest(
-    RequestOptions options,
-    RequestInterceptorHandler handler,
-  ) {
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     // Only inject the header in School-Locked builds.
     // In General Mode (APP_KEY is empty) this block is skipped entirely.
     if (AppConfig.isSchoolLocked) {

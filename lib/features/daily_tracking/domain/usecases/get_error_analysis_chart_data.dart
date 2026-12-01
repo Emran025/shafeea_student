@@ -19,18 +19,14 @@ class GetErrorAnalysisChartData
   Future<Either<Failure, List<BarChartDatas>>> call(
     GetErrorAnalysisChartDataParams params,
   ) async {
-    return await repository.getErrorAnalysisChartData(
-      filter: params.filter,
-    );
+    return await repository.getErrorAnalysisChartData(filter: params.filter);
   }
 }
 
 class GetErrorAnalysisChartDataParams extends Equatable {
   final ChartFilter filter;
 
-  const GetErrorAnalysisChartDataParams({
-    required this.filter,
-  });
+  const GetErrorAnalysisChartDataParams({required this.filter});
 
   @override
   List<Object?> get props => [filter];

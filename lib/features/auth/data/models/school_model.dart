@@ -18,10 +18,6 @@ class SchoolModel extends SchoolEntity {
     );
   }
 
-  SchoolEntity toEntity() => SchoolEntity(
-        id: id,
-        name: name,
-        logo: logo,
-        city: city,
-      );
+  SchoolEntity toEntity() =>
+      SchoolEntity(id: id, name: name, logo: logo, city: city);
 }

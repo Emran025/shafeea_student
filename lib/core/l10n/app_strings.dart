@@ -32,10 +32,12 @@ class AppStrings {
   static String get memorization => i.memorization;
   static String get revision => i.revision;
   static String get userSignedInNavigateToHome => i.userSignedInNavigateToHome;
-  static String get userNotSignedInNavigateToWelcome => i.userNotSignedInNavigateToWelcome;
+  static String get userNotSignedInNavigateToWelcome =>
+      i.userNotSignedInNavigateToWelcome;
   static String get shafiAcademy => i.shafiAcademy;
   static String get welcomeToShafiAcademy => i.welcomeToShafiAcademy;
-  static String get integratedEducationPlatformDescription => i.integratedEducationPlatformDescription;
+  static String get integratedEducationPlatformDescription =>
+      i.integratedEducationPlatformDescription;
   static String get signIn => i.signIn;
   static String get createNewStudentAccount => i.createNewStudentAccount;
   static String get basicInformation => i.basicInformation;
@@ -62,7 +64,8 @@ class AppStrings {
   static String get educationTypeQualification => i.educationTypeQualification;
   static String get previousMemorizationPages => i.previousMemorizationPages;
   static String get joinShafaaPlatform => i.joinShafaaPlatform;
-  static String get enterDetailsToCreateAccount => i.enterDetailsToCreateAccount;
+  static String get enterDetailsToCreateAccount =>
+      i.enterDetailsToCreateAccount;
   static String get genderLabel => i.genderLabel;
   static String get genderMale => i.genderMale;
   static String get genderFemale => i.genderFemale;
@@ -77,7 +80,8 @@ class AppStrings {
   static String get independentNoSchool => i.independentNoSchool;
   static String get invalidEmailOrPhone => i.invalidEmailOrPhone;
   static String get phoneOrEmail => i.phoneOrEmail;
-  static String get passwordResetLinkSentToEmail => i.passwordResetLinkSentToEmail;
+  static String get passwordResetLinkSentToEmail =>
+      i.passwordResetLinkSentToEmail;
   static String get setButton => i.setButton;
   static String get changeAccount => i.changeAccount;
   static String get enterEmailOrUsername => i.enterEmailOrUsername;
@@ -91,16 +95,19 @@ class AppStrings {
   static String get activationLinkResent => i.activationLinkResent;
   static String get failedToSend => i.failedToSend;
   static String get confirmYourEmail => i.confirmYourEmail;
-  static String get weSentActivationLinkToEmail => i.weSentActivationLinkToEmail;
+  static String get weSentActivationLinkToEmail =>
+      i.weSentActivationLinkToEmail;
   static String get clickLinkInEmailToContinue => i.clickLinkInEmailToContinue;
-  static String get waitingForConfirmationCheckInboxAndSpam => i.waitingForConfirmationCheckInboxAndSpam;
+  static String get waitingForConfirmationCheckInboxAndSpam =>
+      i.waitingForConfirmationCheckInboxAndSpam;
   static String get sendingEllipsis => i.sendingEllipsis;
   static String get resendActivationLink => i.resendActivationLink;
   static String get iveVerifiedRefreshStatus => i.iveVerifiedRefreshStatus;
   static String get logOut => i.logOut;
   static String get pleaseConfirmNewPassword => i.pleaseConfirmNewPassword;
   static String get passwordsDoNotMatch2 => i.passwordsDoNotMatch2;
-  static String get passwordChangedSuccessfully => i.passwordChangedSuccessfully;
+  static String get passwordChangedSuccessfully =>
+      i.passwordChangedSuccessfully;
   static String get failedToChangePassword => i.failedToChangePassword;
   static String get changePassword => i.changePassword;
   static String get currentPassword => i.currentPassword;
@@ -109,7 +116,8 @@ class AppStrings {
   static String get newPassword => i.newPassword;
   static String get enterNewPassword => i.enterNewPassword;
   static String get pleaseEnterNewPassword => i.pleaseEnterNewPassword;
-  static String get passwordMustBeAtLeast6Chars => i.passwordMustBeAtLeast6Chars;
+  static String get passwordMustBeAtLeast6Chars =>
+      i.passwordMustBeAtLeast6Chars;
   static String get confirmNewPassword => i.confirmNewPassword;
   static String get reenterNewPassword => i.reenterNewPassword;
   static String get cancel => i.cancel;
@@ -125,9 +133,11 @@ class AppStrings {
   static String get logoutFailed => i.logoutFailed;
   static String get confirmLogoutFromApp => i.confirmLogoutFromApp;
   static String get deleteStoredLoginData => i.deleteStoredLoginData;
-  static String get savedUsernameAndPasswordWillBeDeleted => i.savedUsernameAndPasswordWillBeDeleted;
+  static String get savedUsernameAndPasswordWillBeDeleted =>
+      i.savedUsernameAndPasswordWillBeDeleted;
   static String get stay => i.stay;
-  static String get signedOutCredentialsRemoved => i.signedOutCredentialsRemoved;
+  static String get signedOutCredentialsRemoved =>
+      i.signedOutCredentialsRemoved;
   static String get signedOut => i.signedOut;
   static String get errorTypes => i.errorTypes;
   static String get countLabel => i.countLabel;
@@ -141,7 +151,8 @@ class AppStrings {
   static String get failedToLoadQuranData => i.failedToLoadQuranData;
   static String get resetSelection => i.resetSelection;
   static String get chooseMemorizationRange => i.chooseMemorizationRange;
-  static String get tapToSelectRangeInstruction => i.tapToSelectRangeInstruction;
+  static String get tapToSelectRangeInstruction =>
+      i.tapToSelectRangeInstruction;
   static String get numberOfPagesLabel => i.numberOfPagesLabel;
   static String get noRangeSelectedYet => i.noRangeSelectedYet;
   static String get confirm => i.confirm;
@@ -175,7 +186,8 @@ class AppStrings {
   static String get monthNovember => i.monthNovember;
   static String get monthDecember => i.monthDecember;
   static String get noDataToDisplay => i.noDataToDisplay;
-  static String get interactiveRecitationSession => i.interactiveRecitationSession;
+  static String get interactiveRecitationSession =>
+      i.interactiveRecitationSession;
   static String get detailsLabel => i.detailsLabel;
   static String get typeHeader => i.typeHeader;
   static String get plannedLabel => i.plannedLabel;
@@ -189,33 +201,42 @@ class AppStrings {
   static String get retryButton => i.retryButton;
   static String get helloImranGreeting => i.helloImranGreeting;
   static String get onlineRecitation => i.onlineRecitation;
-  static String get recitationRequestSentToTeacher => i.recitationRequestSentToTeacher;
+  static String get recitationRequestSentToTeacher =>
+      i.recitationRequestSentToTeacher;
   static String get reportLabel => i.reportLabel;
   static String get backLabel => i.backLabel;
   static String get indexLabel => i.indexLabel;
   static String get viewMistakesLabel => i.viewMistakesLabel;
   static String get moreLabel => i.moreLabel;
-  static String get studentPerformanceAnalysisTitle => i.studentPerformanceAnalysisTitle;
-  static String get viewErrorStatisticsSubtitle => i.viewErrorStatisticsSubtitle;
+  static String get studentPerformanceAnalysisTitle =>
+      i.studentPerformanceAnalysisTitle;
+  static String get viewErrorStatisticsSubtitle =>
+      i.viewErrorStatisticsSubtitle;
   static String get halaqaNameAlNoor => i.halaqaNameAlNoor;
   static String get halaqaNameAlFurqan => i.halaqaNameAlFurqan;
   static String get defaultFollowUpPlanName => i.defaultFollowUpPlanName;
-  static String get studentPersonalProgressPlanDescription => i.studentPersonalProgressPlanDescription;
+  static String get studentPersonalProgressPlanDescription =>
+      i.studentPersonalProgressPlanDescription;
   static String get studyPlanTypeDaily => i.studyPlanTypeDaily;
   static String get followUpPlan => i.followUpPlan;
   static String get followUpPlanTypeLabel => i.followUpPlanTypeLabel;
   static String get myProfileLabel => i.myProfileLabel;
   static String get myDailyPortionLabel => i.myDailyPortionLabel;
   static String get settingsLabel => i.settingsLabel;
-  static String get trialModeUnderReviewMessage => i.trialModeUnderReviewMessage;
+  static String get trialModeUnderReviewMessage =>
+      i.trialModeUnderReviewMessage;
   static String get latestAlertsTitle => i.latestAlertsTitle;
   static String get noNewAlertsMessage => i.noNewAlertsMessage;
   static String get todaysTasksTitle => i.todaysTasksTitle;
   static String get configurePlanTooltip => i.configurePlanTooltip;
-  static String get accountUnderReviewSetPlanMessage => i.accountUnderReviewSetPlanMessage;
-  static String get startSetUpMemorizationPlanButton => i.startSetUpMemorizationPlanButton;
-  static String get tapHereCreateDailyReviewPlan => i.tapHereCreateDailyReviewPlan;
-  static String get tapHereCustomizeDailyReviewPlan => i.tapHereCustomizeDailyReviewPlan;
+  static String get accountUnderReviewSetPlanMessage =>
+      i.accountUnderReviewSetPlanMessage;
+  static String get startSetUpMemorizationPlanButton =>
+      i.startSetUpMemorizationPlanButton;
+  static String get tapHereCreateDailyReviewPlan =>
+      i.tapHereCreateDailyReviewPlan;
+  static String get tapHereCustomizeDailyReviewPlan =>
+      i.tapHereCustomizeDailyReviewPlan;
   static String get configureFollowUpPlan => i.configureFollowUpPlan;
   static String get fromLabel2 => i.fromLabel2;
   static String get untilLabel => i.untilLabel;
@@ -264,7 +285,8 @@ class AppStrings {
   static String get dataFileTitle => i.dataFileTitle;
   static String get chooseFilePrompt => i.chooseFilePrompt;
   static String get fileSelectedReadyForImport => i.fileSelectedReadyForImport;
-  static String get onConflictDuplicateDataTitle => i.onConflictDuplicateDataTitle;
+  static String get onConflictDuplicateDataTitle =>
+      i.onConflictDuplicateDataTitle;
   static String get importingInProgressText => i.importingInProgressText;
   static String get startImportButton => i.startImportButton;
   static String get faqTitle => i.faqTitle;
@@ -283,7 +305,8 @@ class AppStrings {
   static String get accountSubtitle => i.accountSubtitle;
   static String get notificationsAndAlerts => i.notificationsAndAlerts;
   static String get enableNotifications => i.enableNotifications;
-  static String get receiveLessonAndUpdateAlerts => i.receiveLessonAndUpdateAlerts;
+  static String get receiveLessonAndUpdateAlerts =>
+      i.receiveLessonAndUpdateAlerts;
   static String get dataCenter => i.dataCenter;
   static String get importExportAppData => i.importExportAppData;
   static String get supportAndPrivacy => i.supportAndPrivacy;
@@ -295,7 +318,8 @@ class AppStrings {
   static String get followUpData => i.followUpData;
   static String get ignoreOption => i.ignoreOption;
   static String get overwriteOption => i.overwriteOption;
-  static String get ticketSubmittedSuccessfully => i.ticketSubmittedSuccessfully;
+  static String get ticketSubmittedSuccessfully =>
+      i.ticketSubmittedSuccessfully;
   static String get ticketSubmissionFailed => i.ticketSubmissionFailed;
   static String get submitNewTicket => i.submitNewTicket;
   static String get subjectLabel => i.subjectLabel;

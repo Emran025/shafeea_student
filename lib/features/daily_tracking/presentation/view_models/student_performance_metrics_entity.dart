@@ -1,5 +1,4 @@
-
-class StudentPerformanceMetricsEntity  {
+class StudentPerformanceMetricsEntity {
   final double averageBehaviourScore;
   final double averageAchievementRate;
   final double averageExecutionQuality;
@@ -11,6 +10,4 @@ class StudentPerformanceMetricsEntity  {
     required this.averageExecutionQuality,
     required this.reportCount,
   });
-
-
 }

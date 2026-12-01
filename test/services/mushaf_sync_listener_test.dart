@@ -16,16 +16,16 @@ class MockWebSocketService implements WebSocketService {
         'surah': data['surah'],
         'ayah': data['ayah'],
         'word_index': data['word_index'],
-      }
+      },
     });
   }
-  
+
   @override
   void dispose() {}
-  
+
   @override
-  Future<void> connect() async {}
-  
+  Future<void> connect({String? userId}) async {}
+
   @override
   void send(Map<String, dynamic> data) {}
 
@@ -35,7 +35,7 @@ class MockWebSocketService implements WebSocketService {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  
+
   group('MushafSyncListener Tests', () {
     late MockWebSocketService mockWs;
     late MushafSyncListener listener;
@@ -48,15 +48,11 @@ void main() {
     test('should emit event when error_marked is received', () async {
       listener.listen();
       final futureEvent = listener.onErrorMarked.first;
-      
-      mockWs.emitError({
-        'surah': 1,
-        'ayah': 2,
-        'word_index': 3,
-      });
-      
+
+      mockWs.emitError({'surah': 1, 'ayah': 2, 'word_index': 3});
+
       final event = await futureEvent;
-      
+
       expect(event['surah'], equals(1));
       expect(event['ayah'], equals(2));
       expect(event['word_index'], equals(3));

@@ -1,10 +1,10 @@
-enum EntityType {followUpReport}
+enum EntityType { followUpReport }
 
 enum ConflictResolution { skip, overwrite }
 
-enum DataExportFormat { 
+enum DataExportFormat {
   csv("csv"),
-  json("json"); 
+  json("json");
 
   final String label;
   const DataExportFormat(this.label);
@@ -16,5 +16,4 @@ enum DataExportFormat {
         return DataExportFormat.csv;
     }
   }
-
 }

@@ -7,7 +7,7 @@ import '../repositories/student_repository.dart';
 import 'usecase.dart';
 
 @lazySingleton
-class DeleteStudentUseCase  implements UseCase<Unit, NoParams> {
+class DeleteStudentUseCase implements UseCase<Unit, NoParams> {
   final StudentRepository repository;
 
   DeleteStudentUseCase(this.repository);

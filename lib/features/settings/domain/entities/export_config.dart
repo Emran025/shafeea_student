@@ -11,10 +11,7 @@ class ExportConfig extends Equatable {
   /// The desired file format for the export (e.g., 'csv', 'json').
   final DataExportFormat fileFormat;
 
-  const ExportConfig({
-    required this.entityTypes,
-    required this.fileFormat,
-  });
+  const ExportConfig({required this.entityTypes, required this.fileFormat});
 
   ExportConfig copyWith({
     List<EntityType>? entityTypes,

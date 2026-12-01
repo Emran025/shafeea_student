@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shafeea/features/home/data/models/student_info_model.dart';
 import 'package:shafeea/features/home/domain/entities/student_info_entity.dart';
 
-
 void main() {
   const tHalaqaJson = {
     'id': 1,

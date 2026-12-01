@@ -93,7 +93,7 @@ final class AssignedHalaqasModel {
       halaqaId: entity.halaqaId,
     );
   }
-    const AssignedHalaqasModel.defaultAssigned()
+  const AssignedHalaqasModel.defaultAssigned()
     : id = '0',
       enrollmentId = '0',
       name = 'الفرقان',

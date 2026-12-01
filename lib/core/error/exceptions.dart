@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 
 import 'failures.dart';
 
-
 // lib/core/error/exceptions.dart
 
 /// A base class for all custom exceptions in the application.
@@ -43,7 +42,6 @@ class NetworkException extends AppException {
   String toString() => 'NetworkException: $message';
 }
 
-
 /// Thrown when an error occurs while accessing local cache or database.
 ///
 /// For example, if the database is not found, a table is missing, or
@@ -60,7 +58,8 @@ class CacheException extends AppException {
 /// This can be used to wrap `FormatException` or other errors that occur
 /// when trying to convert raw data into data models.
 class DataParsingException extends AppException {
-  const DataParsingException({required super.message}) : super(statusCode: null);
+  const DataParsingException({required super.message})
+    : super(statusCode: null);
 
   @override
   String toString() => 'DataParsingException: $message';
@@ -96,27 +95,37 @@ void handleDioExceptions(DioException? e) {
     switch (e.type) {
       case DioExceptionType.connectionTimeout:
         throw ServerException(
-          message: message.isNotEmpty ? message : "Connection timeout with API server",
+          message: message.isNotEmpty
+              ? message
+              : "Connection timeout with API server",
           statusCode: statusCode ?? "TIMEOUT",
         );
       case DioExceptionType.sendTimeout:
         throw ServerException(
-          message: message.isNotEmpty ? message : "Send timeout in association with API server",
+          message: message.isNotEmpty
+              ? message
+              : "Send timeout in association with API server",
           statusCode: statusCode ?? "SEND_TIMEOUT",
         );
       case DioExceptionType.receiveTimeout:
         throw ServerException(
-          message: message.isNotEmpty ? message : "Receive timeout in connection with API server",
+          message: message.isNotEmpty
+              ? message
+              : "Receive timeout in connection with API server",
           statusCode: statusCode ?? "RECEIVE_TIMEOUT",
         );
       case DioExceptionType.badCertificate:
         throw ServerException(
-          message: message.isNotEmpty ? message : "Bad certificate with API server",
+          message: message.isNotEmpty
+              ? message
+              : "Bad certificate with API server",
           statusCode: statusCode ?? "BAD_CERTIFICATE",
         );
       case DioExceptionType.cancel:
         throw ServerException(
-          message: message.isNotEmpty ? message : "Request to API server was cancelled",
+          message: message.isNotEmpty
+              ? message
+              : "Request to API server was cancelled",
           statusCode: statusCode ?? "CANCEL",
         );
       case DioExceptionType.connectionError:
@@ -144,21 +153,26 @@ void handleDioExceptions(DioException? e) {
           case 422:
             throw ServerException(message: message, statusCode: "422");
           case 500:
-            throw ServerException(message: "Internal Server Error", statusCode: "500");
+            throw ServerException(
+              message: "Internal Server Error",
+              statusCode: "500",
+            );
           case 504:
             throw ServerException(message: message, statusCode: "504");
           default:
             throw ServerException(
-              message: message.isNotEmpty ? message : "Oops! There was an error, please try again",
+              message: message.isNotEmpty
+                  ? message
+                  : "Oops! There was an error, please try again",
               statusCode: e.response?.statusCode?.toString(),
             );
         }
     }
   } else {
     throw const ServerException(
-      message: "An unknown error occurred, please check your internet connection",
+      message:
+          "An unknown error occurred, please check your internet connection",
       statusCode: "0",
     );
   }
 }
-

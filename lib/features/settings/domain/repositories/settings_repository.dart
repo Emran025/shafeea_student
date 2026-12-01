@@ -53,10 +53,9 @@ abstract class SettingsRepository {
   /// - [profile]: The [UserProfileEntity] containing the updated information.
   /// Returns a [Future] completing to [void] on success.
   Future<Either<Failure, void>> updateUserProfile(UserProfileEntity profile);
-    
+
   /// Fetches the latest privacy policy, using a remote-first with cache-fallback strategy.
   Future<Either<Failure, PrivacyPolicyEntity>> getLatestPolicy();
-
 
   /// Fetches the frequently asked questions.
   Future<Either<Failure, List<FaqEntity>>> getFaqs(int page);

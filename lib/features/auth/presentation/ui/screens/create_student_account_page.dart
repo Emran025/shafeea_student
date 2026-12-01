@@ -167,9 +167,7 @@ class _CreateStudentAccountPageState extends State<CreateStudentAccountPage>
     final isDark = colorScheme.brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark
-          ? AppColors.darkBackground
-          : Color(0xFFF2F1EC),
+      backgroundColor: isDark ? AppColors.darkBackground : Color(0xFFF2F1EC),
       body: BlocConsumer<AuthBloc, AuthState>(
         listener: (ctx, state) => _handleBlocListener(ctx, state),
         builder: (ctx, state) {
@@ -257,11 +255,15 @@ class _CreateStudentAccountPageState extends State<CreateStudentAccountPage>
                               validator: (val) {
                                 final value = val?.trim() ?? '';
                                 if (value.isEmpty) {
-                                  return L10nStrings.AppStrings.usernameRequired;
+                                  return L10nStrings
+                                      .AppStrings
+                                      .usernameRequired;
                                 }
                                 if (checkStatus == UsernameCheckStatus.loaded &&
                                     !isAvailable) {
-                                  return L10nStrings.AppStrings.usernameAlreadyTaken;
+                                  return L10nStrings
+                                      .AppStrings
+                                      .usernameAlreadyTaken;
                                 }
                                 return null;
                               },
@@ -302,10 +304,14 @@ class _CreateStudentAccountPageState extends State<CreateStudentAccountPage>
                               isPassword: true,
                               validator: (val) {
                                 if (val == null || val.isEmpty) {
-                                  return L10nStrings.AppStrings.confirmPasswordRequired;
+                                  return L10nStrings
+                                      .AppStrings
+                                      .confirmPasswordRequired;
                                 }
                                 if (val != _passCtrl.text) {
-                                  return L10nStrings.AppStrings.passwordsDoNotMatch;
+                                  return L10nStrings
+                                      .AppStrings
+                                      .passwordsDoNotMatch;
                                 }
                                 return null;
                               },
@@ -379,7 +385,8 @@ class _CreateStudentAccountPageState extends State<CreateStudentAccountPage>
                             CustomTimePicker(
                               controller: _timeCtrl,
                               icon: Icons.access_time_filled_rounded,
-                              label: L10nStrings.AppStrings.preferredContactTime,
+                              label:
+                                  L10nStrings.AppStrings.preferredContactTime,
                               onTimeSelected: (t) =>
                                   _timeCtrl.text = t.format(context),
                             ),
@@ -403,7 +410,9 @@ class _CreateStudentAccountPageState extends State<CreateStudentAccountPage>
                               controller: _memorizationCtrl,
                               prefixIcon: Icons.calendar_month,
                               keyboardType: TextInputType.number,
-                              label: L10nStrings.AppStrings.previousMemorizationPages,
+                              label: L10nStrings
+                                  .AppStrings
+                                  .previousMemorizationPages,
                               onTap: _openMemorizationPicker,
                               readOnly: true,
                             ),
@@ -797,7 +806,9 @@ class _CreateStudentAccountPageState extends State<CreateStudentAccountPage>
   ) {
     if (isChecking) return L10nStrings.AppStrings.checkingAvailability;
     if (status == UsernameCheckStatus.loaded) {
-      return isAvailable ? L10nStrings.AppStrings.usernameAvailable : L10nStrings.AppStrings.usernameAlreadyTaken;
+      return isAvailable
+          ? L10nStrings.AppStrings.usernameAvailable
+          : L10nStrings.AppStrings.usernameAlreadyTaken;
     }
     return '';
   }
@@ -904,7 +915,9 @@ class _CreateStudentAccountPageState extends State<CreateStudentAccountPage>
         email: _emailCtrl.text.trim(),
         username: _usernameCtrl.text.trim().toLowerCase(),
         password: _passCtrl.text,
-        bio: _bioCtrl.text.isNotEmpty ? _bioCtrl.text : L10nStrings.AppStrings.newStudent,
+        bio: _bioCtrl.text.isNotEmpty
+            ? _bioCtrl.text
+            : L10nStrings.AppStrings.newStudent,
         qualifications: _qualificationCtrl.text,
         memorizationLevel: int.tryParse(_memorizationCtrl.text),
         gender: Gender.fromLabel(_genderCtrl.text),
@@ -944,7 +957,8 @@ class _CreateStudentAccountPageState extends State<CreateStudentAccountPage>
     final colorScheme = Theme.of(context).colorScheme;
     final isDark = colorScheme.brightness == Brightness.dark;
 
-    final isLoading = state.schoolsStatus == SchoolsStatus.loading ||
+    final isLoading =
+        state.schoolsStatus == SchoolsStatus.loading ||
         state.schoolsStatus == SchoolsStatus.initial;
 
     // ── Loading shimmer ──────────────────────────────────────────────
@@ -958,9 +972,7 @@ class _CreateStudentAccountPageState extends State<CreateStudentAccountPage>
                 ? colorScheme.onSurface.withOpacity(0.07)
                 : colorScheme.primary.withOpacity(0.04),
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: colorScheme.onSurface.withOpacity(0.1),
-            ),
+            border: Border.all(color: colorScheme.onSurface.withOpacity(0.1)),
           ),
           child: Row(
             children: [
@@ -1018,8 +1030,9 @@ class _CreateStudentAccountPageState extends State<CreateStudentAccountPage>
         onSchoolSelected: (school) {
           context.read<AuthBloc>().add(SchoolSelected(school));
           setState(() {
-            _schoolCtrl.text =
-                school != null ? school.name : L10nStrings.AppStrings.independentNoSchool;
+            _schoolCtrl.text = school != null
+                ? school.name
+                : L10nStrings.AppStrings.independentNoSchool;
           });
         },
       ),

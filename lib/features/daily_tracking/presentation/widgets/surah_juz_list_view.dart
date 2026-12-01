@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shafeea/core/utils/app_strings.dart';
 import 'package:shafeea/features/daily_tracking/presentation/bloc/quran_reader_bloc.dart';
+
 // import 'package:shimmer/shimmer.dart';
 // We will need to create these list item widgets next.
 // import 'package:shafeea/features/quran_reader/presentation/widgets/surah_list_item.dart';

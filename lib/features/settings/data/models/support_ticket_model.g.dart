@@ -13,7 +13,4 @@ SupportTicketModel _$SupportTicketModelFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$SupportTicketModelToJson(SupportTicketModel instance) =>
-    <String, dynamic>{
-      'subject': instance.subject,
-      'body': instance.body,
-    };
+    <String, dynamic>{'subject': instance.subject, 'body': instance.body};

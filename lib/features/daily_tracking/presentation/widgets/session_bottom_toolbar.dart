@@ -14,10 +14,9 @@ import 'surah_juz_list_view.dart';
 /// This toolbar provides actions relevant to the current tracking task,
 /// such as saving progress, viewing the task report, and other session-related tools.
 class SessionBottomToolbar extends StatelessWidget {
-    final void Function(int) jumpToPage;
+  final void Function(int) jumpToPage;
 
-  SessionBottomToolbar({super.key,  required this.jumpToPage});
-
+  SessionBottomToolbar({super.key, required this.jumpToPage});
 
   @override
   Widget build(BuildContext context) {
@@ -100,13 +99,12 @@ class SessionBottomToolbar extends StatelessWidget {
                     child: SizedBox(
                       height: MediaQuery.of(context).size.height * 0.8,
                       // The SurahJuzListView will contain the TabBar and lists.
-                      child:  SurahJuzListView(jumpToPage: jumpToPage,),
+                      child: SurahJuzListView(jumpToPage: jumpToPage),
                     ),
                   );
                 },
               );
               // Placeholder for 'Go to Page' functionality.
-        
             },
           ),
 

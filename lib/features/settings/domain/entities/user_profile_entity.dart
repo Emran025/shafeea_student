@@ -27,10 +27,7 @@ class UserProfileEntity extends Equatable {
   /// The list is ordered, typically with the most recent session first.
   final List<UserSessionEntity> activeSessions;
 
-  const UserProfileEntity({
-    required this.user,
-    required this.activeSessions,
-  });
+  const UserProfileEntity({required this.user, required this.activeSessions});
 
   @override
   List<Object> get props => [user, activeSessions];

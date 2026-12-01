@@ -412,7 +412,9 @@ final class StudentRepositoryImpl implements StudentRepository {
   }
 
   @override
-  Future<Either<Failure, FollowUpPlanEntity>> saveLocalPlan(FollowUpPlanEntity plan) async {
+  Future<Either<Failure, FollowUpPlanEntity>> saveLocalPlan(
+    FollowUpPlanEntity plan,
+  ) async {
     try {
       // Ensure an active enrollment row exists before saving the plan.
       // Applicants who are not yet registered as students need this

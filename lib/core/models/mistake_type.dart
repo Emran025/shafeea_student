@@ -8,8 +8,9 @@ enum MistakeType {
   grammar(2, 'نحوي'),
   pronunciation(3, 'مخارج حروف'),
   timing(4, 'وقف وابتداء');
+
   // You can easily add more types here in the future.
-  
+
   final int id;
   final String labelAr;
   const MistakeType(this.id, this.labelAr);
@@ -19,9 +20,6 @@ enum MistakeType {
   /// This is useful when retrieving data from the database.
   /// Defaults to [MistakeType.none] if the id is not found.
   static MistakeType fromId(int id) {
-    return MistakeType.values.firstWhere(
-      (e) => e.id == id,
-      orElse: () => none,
-    );
+    return MistakeType.values.firstWhere((e) => e.id == id, orElse: () => none);
   }
 }

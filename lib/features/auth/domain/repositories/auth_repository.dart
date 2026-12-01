@@ -5,6 +5,7 @@ import '../entities/login_credentials_entity.dart';
 import '../entities/school_entity.dart';
 import '../entities/student_applicant.dart';
 import '../entities/user_entity.dart';
+
 // features/auth/domain/repositories/auth_repository.dart
 
 abstract class AuthRepository {

@@ -403,19 +403,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       return;
     }
 
-    emit(
-      state.copyWith(
-        usernameCheckStatus: UsernameCheckStatus.loading,
-      ),
-    );
+    emit(state.copyWith(usernameCheckStatus: UsernameCheckStatus.loading));
 
     final result = await checkUsernameUC(event.name);
 
     result.fold(
       (failure) => emit(
-        state.copyWith(
-          usernameCheckStatus: UsernameCheckStatus.failure,
-        ),
+        state.copyWith(usernameCheckStatus: UsernameCheckStatus.failure),
       ),
       (check) => emit(
         state.copyWith(

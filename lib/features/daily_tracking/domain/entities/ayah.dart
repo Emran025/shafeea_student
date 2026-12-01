@@ -51,13 +51,13 @@ class Ayah extends Equatable {
   /// The list of properties that will be used to check for equality.
   @override
   List<Object?> get props => [
-        number,
-        text,
-        textEmlaey,
-        numberInSurah,
-        page,
-        surahNumber,
-        juz,
-        sajda,
-      ];
+    number,
+    text,
+    textEmlaey,
+    numberInSurah,
+    page,
+    surahNumber,
+    juz,
+    sajda,
+  ];
 }

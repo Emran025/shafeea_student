@@ -19,7 +19,7 @@ extension BuildContextHelpers on BuildContext {
 
   /// A shorthand for accessing the current color scheme.
   ColorScheme get colorScheme => theme.colorScheme;
-  
+
   /// A shorthand for accessing the current text theme.
   TextTheme get textTheme => theme.textTheme;
 
@@ -44,7 +44,7 @@ extension StringHelpers on String {
     }
     return input;
   }
-  
+
   /// Converts Western Arabic numerals (0123456789) in a string to Arabic-Indic numerals (٠١٢٣٤٥٦٧٨٩).
   String toArabicNumerals() {
     const arabic = '٠١٢٣٤٥٦٧٨٩';
@@ -63,7 +63,7 @@ extension NullableStringHelpers on String? {
   bool get isNullOrEmpty {
     return this == null || this!.isEmpty;
   }
-  
+
   /// Returns `true` if the string is not null and not empty.
   bool get isNotNullOrEmpty {
     return this != null && this!.isNotEmpty;

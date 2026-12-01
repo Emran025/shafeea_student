@@ -28,13 +28,13 @@ void main() {
         // Arrange
         when(
           () => mockAuthRepository.forgetPassword(login: tEmail),
-        ).thenAnswer((_) async =>  Right(tSuccessEntity));
+        ).thenAnswer((_) async => Right(tSuccessEntity));
 
         // Act
         final result = await useCase(login: tEmail);
 
         // Assert
-        expect(result,  Right(tSuccessEntity));
+        expect(result, Right(tSuccessEntity));
         verify(
           () => mockAuthRepository.forgetPassword(login: tEmail),
         ).called(1);

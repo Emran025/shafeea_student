@@ -195,14 +195,15 @@ final class AuthState extends Equatable {
       usernameSuggestion: usernameSuggestion ?? this.usernameSuggestion,
 
       // Username Check
-      usernameCheckStatus:
-          usernameCheckStatus ?? this.usernameCheckStatus,
+      usernameCheckStatus: usernameCheckStatus ?? this.usernameCheckStatus,
       usernameCheck: usernameCheck ?? this.usernameCheck,
 
       // Schools
       schoolsStatus: schoolsStatus ?? this.schoolsStatus,
       schools: schools ?? this.schools,
-      selectedSchool: clearSelectedSchool ? null : (selectedSchool ?? this.selectedSchool),
+      selectedSchool: clearSelectedSchool
+          ? null
+          : (selectedSchool ?? this.selectedSchool),
       schoolsFailure: schoolsFailure ?? this.schoolsFailure,
     );
   }

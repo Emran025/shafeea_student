@@ -6,8 +6,6 @@ sealed class StudentEvent extends Equatable {
   List<Object> get props => [];
 }
 
-
-
 /// Dispatched by the user via a pull-to-refresh gesture to force a sync.
 final class StudentsRefreshed extends StudentEvent {
   const StudentsRefreshed();
@@ -26,13 +24,9 @@ final class StudentUpserted extends StudentEvent {
   List<Object> get props => [student];
 }
 
-
-
-
 /// Dispatched when the user navigates to a student's profile screen
 /// to fetch their detailed information.
 final class StudentDetailsFetched extends StudentEvent {
-  
   const StudentDetailsFetched();
 
   @override

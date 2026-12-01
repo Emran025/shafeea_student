@@ -10,12 +10,10 @@ abstract class ErrorAnalysisChartEvent extends Equatable {
 class LoadErrorAnalysisChartData extends ErrorAnalysisChartEvent {
   final ChartFilter filter;
 
-  const LoadErrorAnalysisChartData({
-    required this.filter,
-  });
+  const LoadErrorAnalysisChartData({required this.filter});
 
   @override
-  List<Object> get props => [ filter];
+  List<Object> get props => [filter];
 }
 
 class UpdateErrorAnalysisChartFilter extends ErrorAnalysisChartEvent {

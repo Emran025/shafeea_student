@@ -1,13 +1,9 @@
 // path: lib/features/settings/data/datasources/settings_local_data_source.dart
 
-
-
 import '../../../../core/error/exceptions.dart';
 import '../../../../shared/themes/app_theme.dart';
 import '../models/privacy_policy_model.dart';
 import '../models/settings_model.dart'; // We use a Model here for data transfer
-
-
 
 /// Defines the contract for accessing settings data from local storage.
 ///
@@ -27,7 +23,8 @@ abstract class SettingsLocalDataSource {
 
   /// Persists the analytics preference.
   Future<void> setAnalyticsPreference(bool isEnabled);
-    /// Fetches the most recent privacy policy from the local cache.
+
+  /// Fetches the most recent privacy policy from the local cache.
   ///
   /// The "most recent" policy is determined by its version string in descending order.
   ///
@@ -44,4 +41,3 @@ abstract class SettingsLocalDataSource {
   /// Throws a [CacheException] if the data fails to be saved.
   Future<void> savePolicy(PrivacyPolicyModel policy);
 }
-

@@ -50,7 +50,9 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen>
   }
 
   void _logout() {
-    context.read<AuthBloc>().add(LogOutRequested(message: 'User logout', deleteCredentials: true));
+    context.read<AuthBloc>().add(
+      LogOutRequested(message: 'User logout', deleteCredentials: true),
+    );
   }
 
   @override
@@ -59,22 +61,29 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen>
       listener: (context, state) {
         if (state.verificationStatus == VerificationStatus.success) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(L10nStrings.AppStrings.activationLinkResent)),
+            SnackBar(
+              content: Text(L10nStrings.AppStrings.activationLinkResent),
+            ),
           );
         }
         if (state.verificationStatus == VerificationStatus.failure) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.verificationFailure?.message ?? L10nStrings.AppStrings.failedToSend)),
+            SnackBar(
+              content: Text(
+                state.verificationFailure?.message ??
+                    L10nStrings.AppStrings.failedToSend,
+              ),
+            ),
           );
         }
         if (state.authStatus == AuthStatus.unauthenticated) {
           context.go('/login'); // Or welcome screen
         }
-        
+
         // If user is verified, the router guard (or a listener in the main app)
         // should ideally handle the transition to home.
         if (state.user?.isEmailVerified ?? false) {
-           context.go('/home');
+          context.go('/home');
         }
       },
       child: Scaffold(
@@ -110,8 +119,11 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen>
                           ),
                         ],
                       ),
-                      child: Icon(Icons.mark_email_unread_rounded,
-                          color: Colors.white, size: 50),
+                      child: Icon(
+                        Icons.mark_email_unread_rounded,
+                        color: Colors.white,
+                        size: 50,
+                      ),
                     ),
                   ),
 
@@ -156,12 +168,17 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen>
                     ),
                     child: Row(
                       children: [
-                        Icon(Icons.access_time_rounded,
-                            color: Color(0xFF38BDF8), size: 20),
+                        Icon(
+                          Icons.access_time_rounded,
+                          color: Color(0xFF38BDF8),
+                          size: 20,
+                        ),
                         SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            L10nStrings.AppStrings.waitingForConfirmationCheckInboxAndSpam,
+                            L10nStrings
+                                .AppStrings
+                                .waitingForConfirmationCheckInboxAndSpam,
                             style: TextStyle(
                               color: Colors.white.withOpacity(0.75),
                               fontSize: 13,
@@ -178,7 +195,9 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen>
                   // ── Resend Button ──
                   BlocBuilder<AuthBloc, AuthState>(
                     builder: (context, state) {
-                      final isLoading = state.verificationStatus == VerificationStatus.loading;
+                      final isLoading =
+                          state.verificationStatus ==
+                          VerificationStatus.loading;
                       return SizedBox(
                         width: double.infinity,
                         child: ElevatedButton.icon(
@@ -188,20 +207,27 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen>
                                   width: 18,
                                   height: 18,
                                   child: CircularProgressIndicator(
-                                      color: Colors.white, strokeWidth: 2),
+                                    color: Colors.white,
+                                    strokeWidth: 2,
+                                  ),
                                 )
                               : Icon(Icons.refresh_rounded),
                           label: Text(
-                            isLoading ? L10nStrings.AppStrings.sendingEllipsis : L10nStrings.AppStrings.resendActivationLink,
+                            isLoading
+                                ? L10nStrings.AppStrings.sendingEllipsis
+                                : L10nStrings.AppStrings.resendActivationLink,
                             style: TextStyle(
-                                fontFamily: 'Cairo', fontWeight: FontWeight.bold),
+                              fontFamily: 'Cairo',
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Color(0xFF0EA5E9),
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 16),
                             shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12)),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
                             elevation: 0,
                           ),
                         ),
@@ -220,14 +246,17 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen>
                       label: Text(
                         L10nStrings.AppStrings.iveVerifiedRefreshStatus,
                         style: TextStyle(
-                            fontFamily: 'Cairo', fontWeight: FontWeight.w600),
+                          fontFamily: 'Cairo',
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: Colors.white70,
                         side: BorderSide(color: Colors.white24),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12)),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
                     ),
                   ),
@@ -237,8 +266,11 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen>
                   // ── Logout ──
                   TextButton.icon(
                     onPressed: _logout,
-                    icon: Icon(Icons.logout_rounded, size: 16,
-                        color: Colors.white38),
+                    icon: Icon(
+                      Icons.logout_rounded,
+                      size: 16,
+                      color: Colors.white38,
+                    ),
                     label: Text(
                       L10nStrings.AppStrings.logOut,
                       style: TextStyle(

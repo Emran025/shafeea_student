@@ -26,7 +26,8 @@ final appRouter = GoRouter(
 
     if (!loggedIn) {
       // Not logged in: allow access only to public routes
-      final bool publicRoute = state.matchedLocation == '/login' ||
+      final bool publicRoute =
+          state.matchedLocation == '/login' ||
           state.matchedLocation == '/welcome' ||
           state.matchedLocation == '/splash' ||
           state.matchedLocation == '/register-student';
@@ -35,11 +36,14 @@ final appRouter = GoRouter(
 
     // Logged in: check for email verification
     if (!isEmailVerified) {
-       return verifying ? null : '/verify_email';
+      return verifying ? null : '/verify_email';
     }
 
     // Verified: don't allow access to verify_email or auth screens
-    if (verifying || state.matchedLocation == '/login' || state.matchedLocation == '/welcome' || state.matchedLocation == '/register-student') {
+    if (verifying ||
+        state.matchedLocation == '/login' ||
+        state.matchedLocation == '/welcome' ||
+        state.matchedLocation == '/register-student') {
       return '/home';
     }
 
@@ -51,35 +55,35 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/splash',
       name: 'splash',
-      builder: (_, __) => const SplashScreen(),
+      builder: (_, __) => SplashScreen(),
     ),
 
     /// Defines the route for the welcome screen, the first screen for unauthenticated users.
     GoRoute(
       path: '/welcome',
       name: 'welcome',
-      builder: (_, __) => const WelcomeScreen(),
+      builder: (_, __) => WelcomeScreen(),
     ),
 
     /// Defines the route for the login screen.
     GoRoute(
       path: '/login', // Using snake_case for consistency
       name: 'login',
-      builder: (_, __) => const LogInScreen(),
+      builder: (_, __) => LogInScreen(),
     ),
 
     /// Defines the route for the email verification screen.
     GoRoute(
       path: '/verify_email',
       name: 'verify_email',
-      builder: (_, __) => const VerifyEmailScreen(),
+      builder: (_, __) => VerifyEmailScreen(),
     ),
 
     /// Defines the route for the login screen.
     GoRoute(
       path: '/register-student', // Using snake_case for consistency
       name: 'register-student',
-      builder: (_, __) => const CreateStudentAccountPage(),
+      builder: (_, __) => CreateStudentAccountPage(),
     ),
 
     /// Defines the route for the main dashboard for teacher users.
@@ -89,7 +93,7 @@ final appRouter = GoRouter(
       // Note: Ensure the class name 'Dashboard' is correct.
       // It might be a typo for 'TeacherDashboard'.
       // builder: (_, __) => const SupervisorDashboard(),
-      builder: (_, __) => const Dashboard(),
+      builder: (_, __) => Dashboard(),
     ),
     GoRoute(
       path: '/profile/:id',

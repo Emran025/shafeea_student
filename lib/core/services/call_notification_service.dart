@@ -5,9 +5,11 @@ import 'websocket_service.dart';
 class CallNotificationService {
   final WebSocketService _wsService;
   StreamSubscription? _subscription;
-  
-  final _notificationController = StreamController<Map<String, dynamic>>.broadcast();
-  Stream<Map<String, dynamic>> get onNotificationReceived => _notificationController.stream;
+
+  final _notificationController =
+      StreamController<Map<String, dynamic>>.broadcast();
+  Stream<Map<String, dynamic>> get onNotificationReceived =>
+      _notificationController.stream;
 
   CallNotificationService(this._wsService);
 
@@ -26,7 +28,7 @@ class CallNotificationService {
   void _handleNotification(Map<String, dynamic> payload) {
     final action = payload['action'];
     final sessionId = payload['session_id'];
-    
+
     switch (action) {
       case 'requested':
         debugPrint('Incoming call request for session: $sessionId');

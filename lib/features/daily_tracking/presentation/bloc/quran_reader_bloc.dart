@@ -43,19 +43,23 @@ class QuranReaderBloc extends Bloc<QuranReaderEvent, QuranReaderState> {
     on<PageDataRequested>(_onPageDataRequested);
     on<MistakesAyahsRequested>(_ongetMistakesAyahs);
     on<RealTimeErrorMarked>(_onRealTimeErrorMarked);
-    
+
     _initMushafSyncListener();
   }
 
   void _initMushafSyncListener() {
     if (_mushafSyncListener != null) {
       _mushafSyncListener!.listen();
-      _mushafSyncSubscription = _mushafSyncListener!.onErrorMarked.listen((data) {
-        add(RealTimeErrorMarked(
-          surah: data['surah'] as int,
-          ayah: data['ayah'] as int,
-          wordIndex: data['word_index'] as int,
-        ));
+      _mushafSyncSubscription = _mushafSyncListener!.onErrorMarked.listen((
+        data,
+      ) {
+        add(
+          RealTimeErrorMarked(
+            surah: data['surah'] as int,
+            ayah: data['ayah'] as int,
+            wordIndex: data['word_index'] as int,
+          ),
+        );
       });
     }
   }
@@ -71,7 +75,7 @@ class QuranReaderBloc extends Bloc<QuranReaderEvent, QuranReaderState> {
     Emitter<QuranReaderState> emit,
   ) {
     final currentMistakes = List<Ayah>.from(state.mistakesAyahs);
-    
+
     // Create a dummy Ayah object to represent the newly marked error
     // so the state changes and Equatable triggers a UI rebuild
     final newMistake = Ayah(
@@ -84,15 +88,17 @@ class QuranReaderBloc extends Bloc<QuranReaderEvent, QuranReaderState> {
       juz: 1,
       sajda: false,
     );
-    
+
     currentMistakes.add(newMistake);
 
     // In QuranReaderState, the copyWith might be ignoring mistakesAyahsStatus if it's not explicitly handled
     // Or we can just check if the list grew. Let's just emit the state with the updated list.
-    emit(state.copyWith(
-      mistakesAyahsStatus: DataStatus.success,
-      mistakesAyahs: currentMistakes,
-    ));
+    emit(
+      state.copyWith(
+        mistakesAyahsStatus: DataStatus.success,
+        mistakesAyahs: currentMistakes,
+      ),
+    );
   }
 
   Future<void> _onSurahsListRequested(

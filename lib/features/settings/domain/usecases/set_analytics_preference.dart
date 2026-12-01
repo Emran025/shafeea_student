@@ -10,14 +10,17 @@ import 'package:injectable/injectable.dart';
 
 /// Updates the user's preference for analytics data collection.
 @lazySingleton
-class SetAnalyticsPreference implements UseCase<void, SetAnalyticsPreferenceParams> {
+class SetAnalyticsPreference
+    implements UseCase<void, SetAnalyticsPreferenceParams> {
   final SettingsRepository _repository;
 
   SetAnalyticsPreference(this._repository);
 
   /// Executes the use case to persist the analytics preference.
   @override
-  Future<Either<Failure, void>> call(SetAnalyticsPreferenceParams params) async {
+  Future<Either<Failure, void>> call(
+    SetAnalyticsPreferenceParams params,
+  ) async {
     return await _repository.setAnalyticsPreference(params.isEnabled);
   }
 }

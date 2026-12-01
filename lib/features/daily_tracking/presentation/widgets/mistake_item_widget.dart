@@ -56,8 +56,7 @@ class MistakeItemWidget extends StatelessWidget {
                             ? theme.colorScheme.onPrimary
                             : theme.colorScheme.onSurfaceVariant,
                       ),
-                      onSelected: (selected) {
-                      },
+                      onSelected: (selected) {},
                     );
                   })
                   .toList(),

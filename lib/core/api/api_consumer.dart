@@ -1,4 +1,3 @@
-
 /// Defines the abstract contract for a client that consumes a remote API.
 ///
 /// This abstraction is the cornerstone of the data layer's networking stack.

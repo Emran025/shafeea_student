@@ -118,10 +118,7 @@ class TermsOfUseScreen extends StatelessWidget {
               ...terms.summary.map(
                 (point) => ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(
-                    Icons.check_circle_outline,
-                    color: Colors.teal,
-                  ),
+                  leading: Icon(Icons.check_circle_outline, color: Colors.teal),
                   title: Text(
                     point,
                     style: textTheme.bodyMedium!.copyWith(

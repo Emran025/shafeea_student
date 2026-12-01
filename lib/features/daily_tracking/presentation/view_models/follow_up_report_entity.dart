@@ -3,7 +3,7 @@ import 'follow_up_report_detail_entity.dart';
 // enum لحالة الحضور
 enum AttendanceStatus { present, absent }
 
-class FollowUpReportEntity  {
+class FollowUpReportEntity {
   final int id;
   final DateTime trackDate;
   final AttendanceStatus attendance;
@@ -17,5 +17,4 @@ class FollowUpReportEntity  {
     required this.behaviourAssessment,
     required this.details,
   });
-
 }

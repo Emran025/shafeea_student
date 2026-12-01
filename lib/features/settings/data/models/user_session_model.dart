@@ -55,7 +55,8 @@ class UserSessionModel {
       id: json['id']?.toString() ?? '',
       isCurrentDevice: json['isCurrentDevice'] as bool? ?? false,
       // Safely parse the timestamp string into a DateTime object.
-      lastAccessedAt: DateTime.tryParse(json['lastAccessedAt'] ?? '') ?? DateTime.now(),
+      lastAccessedAt:
+          DateTime.tryParse(json['lastAccessedAt'] ?? '') ?? DateTime.now(),
       // The API is expected to provide a nested 'deviceInfo' object.
       deviceInfo: parseDeviceInfo(json['deviceInfo'] ?? {}),
     );

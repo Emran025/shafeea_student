@@ -22,9 +22,7 @@ class _ApproveApplicantDialogState extends State<ApproveApplicantDialog> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -66,9 +64,7 @@ class _ApproveApplicantDialogState extends State<ApproveApplicantDialog> {
                         ? SizedBox(
                             height: 20,
                             width: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                            ),
+                            child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : Text(L10nStrings.AppStrings.acceptButtonLabel),
                   ),

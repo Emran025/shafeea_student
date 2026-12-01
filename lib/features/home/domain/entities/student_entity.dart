@@ -51,6 +51,6 @@ class StudentDetailEntity extends BaseStudentEntity {
     required this.bio,
     required this.memorizationLevel,
     required this.createdAt,
-    required this.updatedAt
+    required this.updatedAt,
   });
 }

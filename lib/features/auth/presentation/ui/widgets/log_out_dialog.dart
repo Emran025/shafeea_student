@@ -39,7 +39,8 @@ class _LogoutConfirmationDialogState extends State<LogoutConfirmationDialog> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(
-                    state.logOutFailure?.message ?? L10nStrings.AppStrings.logoutFailed,
+                    state.logOutFailure?.message ??
+                        L10nStrings.AppStrings.logoutFailed,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Theme.of(context).colorScheme.onError,
                     ),
@@ -170,7 +171,9 @@ class _LogoutConfirmationDialogState extends State<LogoutConfirmationDialog> {
                                 LogOutRequested(
                                   deleteCredentials: _deleteCredentials,
                                   message: _deleteCredentials
-                                      ? L10nStrings.AppStrings.signedOutCredentialsRemoved
+                                      ? L10nStrings
+                                            .AppStrings
+                                            .signedOutCredentialsRemoved
                                       : L10nStrings.AppStrings.signedOut,
                                 ),
                               );

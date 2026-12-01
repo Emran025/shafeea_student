@@ -58,7 +58,8 @@ class _ChangePasswordDialogState extends State<ChangePasswordDialog> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                state.successEntity?.message ?? L10nStrings.AppStrings.passwordChangedSuccessfully,
+                state.successEntity?.message ??
+                    L10nStrings.AppStrings.passwordChangedSuccessfully,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: Theme.of(context).colorScheme.onPrimary,
                 ),
@@ -70,7 +71,8 @@ class _ChangePasswordDialogState extends State<ChangePasswordDialog> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                state.changePasswordFailure?.message ?? L10nStrings.AppStrings.failedToChangePassword,
+                state.changePasswordFailure?.message ??
+                    L10nStrings.AppStrings.failedToChangePassword,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: Theme.of(context).colorScheme.onError,
                 ),
@@ -161,7 +163,9 @@ class _ChangePasswordDialogState extends State<ChangePasswordDialog> {
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return L10nStrings.AppStrings.pleaseEnterCurrentPassword;
+                        return L10nStrings
+                            .AppStrings
+                            .pleaseEnterCurrentPassword;
                       }
                       return null;
                     },
@@ -225,7 +229,9 @@ class _ChangePasswordDialogState extends State<ChangePasswordDialog> {
                         return L10nStrings.AppStrings.pleaseEnterNewPassword;
                       }
                       if (value.length < 6) {
-                        return L10nStrings.AppStrings.passwordMustBeAtLeast6Chars;
+                        return L10nStrings
+                            .AppStrings
+                            .passwordMustBeAtLeast6Chars;
                       }
                       return null;
                     },

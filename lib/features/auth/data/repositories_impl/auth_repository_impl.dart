@@ -321,7 +321,7 @@ final class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<Either<Failure, String>> suggestUsername(String name) async {
     try {
-      final suggestion = await _remoteDataSource.suggestUsername(name:name);
+      final suggestion = await _remoteDataSource.suggestUsername(name: name);
       return Right(suggestion);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message));
@@ -333,7 +333,9 @@ final class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<Either<Failure, bool>> checkUsername(String username) async {
     try {
-      final checkion = await _remoteDataSource.checkUsernameAvailability(username:username);
+      final checkion = await _remoteDataSource.checkUsernameAvailability(
+        username: username,
+      );
       return Right(checkion);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message));

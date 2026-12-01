@@ -66,8 +66,8 @@ class _SchoolPickerDialogState extends State<SchoolPickerDialog> {
         _filtered = query.trim().isEmpty
             ? widget.schools
             : widget.schools
-                .where((s) => s.name.contains(query.trim()))
-                .toList();
+                  .where((s) => s.name.contains(query.trim()))
+                  .toList();
       });
     });
   }

@@ -46,7 +46,9 @@ class _StudentProfileScreenState extends State<StudentProfileScreen> {
       );
 
       final details = TrackingType.values.map((type) {
-        final unitText = planForm.unitTypeControllers[type]?.text ?? L10nStrings.AppStrings.unitPage;
+        final unitText =
+            planForm.unitTypeControllers[type]?.text ??
+            L10nStrings.AppStrings.unitPage;
         final qtyText = planForm.quantityControllers[type]?.text ?? '0';
         final qty = int.tryParse(qtyText) ?? 0;
         final unit = TrackingUnitTyps.values.firstWhere(
@@ -94,7 +96,9 @@ class _StudentProfileScreenState extends State<StudentProfileScreen> {
             } else if (state.detailsStatus == StudentInfoStatus.success) {
               return _buildSuccessfulUI(context, state);
             } else {
-              return Center(child: Text(L10nStrings.AppStrings.failedLoadDetails));
+              return Center(
+                child: Text(L10nStrings.AppStrings.failedLoadDetails),
+              );
             }
           },
         ),
@@ -148,7 +152,12 @@ class _StudentProfileScreenState extends State<StudentProfileScreen> {
             _buildInfoRow(L10nStrings.AppStrings.emailLabel, student.email),
             Row(
               children: [
-                Expanded(child: _buildInfoRow(L10nStrings.AppStrings.phoneNumber, student.phone)),
+                Expanded(
+                  child: _buildInfoRow(
+                    L10nStrings.AppStrings.phoneNumber,
+                    student.phone,
+                  ),
+                ),
                 SizedBox(width: 8),
                 Directionality(
                   textDirection: TextDirection.ltr,
@@ -269,17 +278,22 @@ class _StudentProfileScreenState extends State<StudentProfileScreen> {
             titles(L10nStrings.AppStrings.performanceIndicatorsTitle),
             SingleChildScrollView(
               child: SegmentedButton<String>(
-                segments: [L10nStrings.AppStrings.progressLabel, L10nStrings.AppStrings.qualityLabel, L10nStrings.AppStrings.performanceSegmentLabel]
-                    .map(
-                      (item) => ButtonSegment<String>(
-                        value: item,
-                        label: Text(
-                          item,
-                          style: GoogleFonts.cairo(fontSize: 12),
-                        ),
-                      ),
-                    )
-                    .toList(growable: false),
+                segments:
+                    [
+                          L10nStrings.AppStrings.progressLabel,
+                          L10nStrings.AppStrings.qualityLabel,
+                          L10nStrings.AppStrings.performanceSegmentLabel,
+                        ]
+                        .map(
+                          (item) => ButtonSegment<String>(
+                            value: item,
+                            label: Text(
+                              item,
+                              style: GoogleFonts.cairo(fontSize: 12),
+                            ),
+                          ),
+                        )
+                        .toList(growable: false),
                 selected: {''},
                 onSelectionChanged: (newSel) {
                   setState(() {});

@@ -782,22 +782,19 @@ final class StudentLocalDataSourceImpl implements StudentLocalDataSource {
     // who have not yet been assigned to a real halqa on the server.
     // uuid is prefixed with 'local_' so the sync service can skip it.
     try {
-      await _db.insert(
-        _kHalqaStudentsTable,
-        {
-          'uuid': 'local_$tenantId',
-          'halqaId': 0,
-          'studentId': serverUserId,
-          'isDeleted': 0,
-          'tenant_id': tenantId,
-          'assignedAt': DateTime.now().toIso8601String(),
-          'lastModified': DateTime.now().millisecondsSinceEpoch,
-        },
-        conflictAlgorithm: ConflictAlgorithm.ignore,
-      );
+      await _db.insert(_kHalqaStudentsTable, {
+        'uuid': 'local_$tenantId',
+        'halqaId': 0,
+        'studentId': serverUserId,
+        'isDeleted': 0,
+        'tenant_id': tenantId,
+        'assignedAt': DateTime.now().toIso8601String(),
+        'lastModified': DateTime.now().millisecondsSinceEpoch,
+      }, conflictAlgorithm: ConflictAlgorithm.ignore);
     } on DatabaseException catch (e) {
       throw CacheException(
-        message: 'Failed to create local enrollment placeholder: ${e.toString()}',
+        message:
+            'Failed to create local enrollment placeholder: ${e.toString()}',
       );
     }
   }

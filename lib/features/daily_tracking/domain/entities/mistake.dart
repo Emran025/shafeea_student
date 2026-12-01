@@ -4,7 +4,6 @@ import 'package:equatable/equatable.dart';
 
 import '../../../../core/models/mistake_type.dart';
 
-
 /// Represents a single mistake marked on a specific word within an ayah.
 /// This is the pure, domain-layer representation of a mistake.
 class Mistake extends Equatable {
@@ -23,5 +22,11 @@ class Mistake extends Equatable {
   });
 
   @override
-  List<Object?> get props => [id, trackingDetailId, ayahIdQuran, wordIndex, mistakeType];
+  List<Object?> get props => [
+    id,
+    trackingDetailId,
+    ayahIdQuran,
+    wordIndex,
+    mistakeType,
+  ];
 }

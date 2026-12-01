@@ -36,13 +36,13 @@ class RecitationRangeEnded extends TrackingSessionEvent {
 
 // NEW: Event to fetch the historical mistakes for a specific type.
 class HistoricalMistakesRequested extends TrackingSessionEvent {
-    final int? fromPage;
+  final int? fromPage;
   final int? toPage;
 
-  const HistoricalMistakesRequested({ this.fromPage , this.toPage});
+  const HistoricalMistakesRequested({this.fromPage, this.toPage});
 
   @override
-  List<Object> get props => [fromPage ??0 , toPage ?? 0];
+  List<Object> get props => [fromPage ?? 0, toPage ?? 0];
 }
 
 /// Dispatched when the user navigates to a student's profile screen

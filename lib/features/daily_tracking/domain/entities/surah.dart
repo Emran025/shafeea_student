@@ -48,12 +48,12 @@ class Surah extends Equatable {
   /// The properties that are used by [Equatable] to determine if two instances are equal.
   @override
   List<Object?> get props => [
-        number,
-        name,
-        englishName,
-        englishNameTranslation,
-        numberOfAyahs,
-        firstPageStrtsAt,
-        revelationType,
-      ];
+    number,
+    name,
+    englishName,
+    englishNameTranslation,
+    numberOfAyahs,
+    firstPageStrtsAt,
+    revelationType,
+  ];
 }

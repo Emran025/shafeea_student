@@ -150,14 +150,13 @@ class _DashboardState extends State<Dashboard> {
                           ),
                           child: Row(
                             children: [
-                              Icon(
-                                Icons.info_outline,
-                                color: Colors.amber,
-                              ),
+                              Icon(Icons.info_outline, color: Colors.amber),
                               SizedBox(width: 12),
                               Expanded(
                                 child: Text(
-                                  L10nStrings.AppStrings.trialModeUnderReviewMessage,
+                                  L10nStrings
+                                      .AppStrings
+                                      .trialModeUnderReviewMessage,
                                   style: TextStyle(
                                     fontFamily: 'Cairo',
                                     fontSize: 13,
@@ -267,7 +266,9 @@ class _DashboardState extends State<Dashboard> {
                                               MainAxisAlignment.spaceBetween,
                                           children: [
                                             Text(
-                                              L10nStrings.AppStrings.todaysTasksTitle,
+                                              L10nStrings
+                                                  .AppStrings
+                                                  .todaysTasksTitle,
                                               style: Theme.of(context)
                                                   .textTheme
                                                   .headlineMedium!
@@ -278,7 +279,9 @@ class _DashboardState extends State<Dashboard> {
                                                   ),
                                             ),
                                             IconButton(
-                                              tooltip: L10nStrings.AppStrings.configurePlanTooltip,
+                                              tooltip: L10nStrings
+                                                  .AppStrings
+                                                  .configurePlanTooltip,
                                               onPressed: () => _showPlanDialog(
                                                 state
                                                     .selectedStudent
@@ -350,11 +353,7 @@ class _DashboardState extends State<Dashboard> {
                   color: Colors.orange.withOpacity(0.15),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  Icons.info_outline,
-                  color: Colors.orange,
-                  size: 24,
-                ),
+                child: Icon(Icons.info_outline, color: Colors.orange, size: 24),
               ),
               SizedBox(width: 14),
               Expanded(
@@ -418,11 +417,7 @@ class _DashboardState extends State<Dashboard> {
                     ],
                   ),
                 ),
-                Icon(
-                  Icons.arrow_back_ios,
-                  color: Colors.white38,
-                  size: 16,
-                ),
+                Icon(Icons.arrow_back_ios, color: Colors.white38, size: 16),
               ],
             ),
           ),

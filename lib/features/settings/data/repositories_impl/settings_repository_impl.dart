@@ -1,6 +1,5 @@
 // path: lib/features/settings/data/repositories/settings_repository_impl.dart
 
-
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 

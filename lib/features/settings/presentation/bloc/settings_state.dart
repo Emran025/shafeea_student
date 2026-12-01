@@ -1,6 +1,5 @@
 part of 'settings_bloc.dart';
 
-
 /// Represents the status of a specific, discrete section of the UI,
 /// such as the user profile or privacy policy block.
 enum SectionStatus { initial, loading, success, failure }
@@ -13,7 +12,14 @@ enum ActionStatus { initial, loading, success, failure }
 enum DataExportStatus { initial, loading, success, failure }
 
 /// The status of a data import operation.
-enum DataImportStatus { initial, parsing, validating, importing, success, failure }
+enum DataImportStatus {
+  initial,
+  parsing,
+  validating,
+  importing,
+  success,
+  failure,
+}
 
 /// The abstract base class for all states emitted by the [SettingsBloc].
 @immutable
@@ -144,10 +150,10 @@ class SettingsLoadSuccess extends SettingsState {
     termsOfUseStatus,
     actionStatus,
     error,
-        exportStatus,
-        importStatus,
-        exportFilePath,
-        importSummary,
+    exportStatus,
+    importStatus,
+    exportFilePath,
+    importSummary,
   ];
 }
 

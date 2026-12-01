@@ -73,7 +73,6 @@ class LogOutRequested extends AuthEvent {
   List<Object> get props => [message, deleteCredentials];
 }
 
-
 // ... existing events ...
 
 /// Triggered when the user submits the student registration form.
@@ -92,7 +91,6 @@ class ResendVerificationEmailRequested extends AuthEvent {}
 /// Triggered to manually check if the user's email has been verified.
 class CheckVerificationStatusRequested extends AuthEvent {}
 
-
 /// Dispatched when the user types into the name field of the  creation
 /// form to request a backend username suggestion.
 final class UsernameRequested extends AuthEvent {
@@ -101,7 +99,6 @@ final class UsernameRequested extends AuthEvent {
   @override
   List<Object> get props => [name];
 }
-
 
 /// Dispatched when the user types into the name field of the  creation
 /// form to request a backend username suggestion.

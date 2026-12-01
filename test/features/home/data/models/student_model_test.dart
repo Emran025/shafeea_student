@@ -7,7 +7,6 @@ import 'package:shafeea/core/models/gender.dart';
 import 'package:shafeea/features/home/data/models/student_model.dart';
 import 'package:shafeea/features/home/domain/entities/student_entity.dart';
 
-
 void main() {
   final tStudentModel = StudentModel(
     id: '1',

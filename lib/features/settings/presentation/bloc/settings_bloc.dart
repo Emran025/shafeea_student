@@ -283,8 +283,7 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
 
     for (final entityType in event.config.entityTypes) {
       final config = event.config.copyWith(entityTypes: [entityType]);
-      final result = await  _exportFollowUpReportsUseCase(config)
-         ;
+      final result = await _exportFollowUpReportsUseCase(config);
 
       result.fold(
         (failure) {
@@ -369,7 +368,6 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
           (e) => e.toString().split('.').last == entityTypeString,
         );
 
-
         final config = event.config.copyWith(
           entityType: entityType,
           filePath: extractedFilePath,
@@ -407,7 +405,6 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
         ),
       );
     } else {
-      
       final result = await _importFollowUpReportsUseCase(
         event.config.copyWith(filePath: event.filePath),
       );

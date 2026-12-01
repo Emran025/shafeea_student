@@ -6,7 +6,7 @@ import '../entities/user_entity.dart';
 import '../repositories/auth_repository.dart';
 
 /// A Use Case responsible for changing the currently active user session.
-/// 
+///
 /// It takes a [userId], updates the local session pointer, and returns
 /// the profile of the new user.
 @lazySingleton

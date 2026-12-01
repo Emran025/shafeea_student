@@ -77,7 +77,11 @@ class RecitationSideBar extends StatelessWidget {
                 Navigator.of(context).pop();
                 // TODO: Trigger WebSocket Call Request here
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(L10nStrings.AppStrings.recitationRequestSentToTeacher)),
+                  SnackBar(
+                    content: Text(
+                      L10nStrings.AppStrings.recitationRequestSentToTeacher,
+                    ),
+                  ),
                 );
               },
             ),
@@ -88,21 +92,18 @@ class RecitationSideBar extends StatelessWidget {
               onTap: () {
                 // Action to show the final report dialog
                 Navigator.of(context).pop();
-                
-    showDialog(
-      context: context,
-      builder: (_) {
-                            final bloc = context.read<TrackingSessionBloc>();
+
+                showDialog(
+                  context: context,
+                  builder: (_) {
+                    final bloc = context.read<TrackingSessionBloc>();
                     return BlocProvider.value(
                       value: bloc,
-                      child: ShowStudentReportsDialog()
+                      child: ShowStudentReportsDialog(),
                     );
-        
-      },
-    );
-  }
-
-              
+                  },
+                );
+              },
             ),
             CustomModeIconButton(
               icon: Icons.arrow_back,

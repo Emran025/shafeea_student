@@ -53,7 +53,7 @@ dependencies:
   fl_chart: ^1.2.0
   flag: ^7.0.2
   sqflite: ^2.4.2
-  injectable: ^2.7.1+4
+  injectable: ^3.0.0
   intl: ^0.20.2
   uuid: ^4.5.3
   equatable: ^2.0.8
@@ -72,6 +72,8 @@ dependencies:
   path_provider: ^2.1.5
   flutter_secure_storage: ^8.1.0
   url_launcher: ^6.3.1
+  shorebird_code_push: ^2.0.7
+  web_socket_channel: ^3.0.3
 
 dev_dependencies:
   flutter_test:
@@ -84,7 +86,7 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   build_runner: ^2.13.1
-  injectable_generator: ^2.12.1
+  injectable_generator: ^3.1.1
   bloc_test: ^10.0.0
   mocktail: ^1.0.5
 

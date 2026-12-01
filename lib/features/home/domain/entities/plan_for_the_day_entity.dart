@@ -4,16 +4,12 @@ import 'package:shafeea/core/entities/tracking_unit.dart';
 import '../../../../core/models/tracking_type.dart';
 import '../../../../core/models/tracking_units.dart';
 
-
 @immutable
 class PlanForTheDayEntity {
   final DateTime endDate;
   final List<PlanForTheDaySection> section;
 
-  const PlanForTheDayEntity({
-    required this.endDate,
-    required this.section
-    });
+  const PlanForTheDayEntity({required this.endDate, required this.section});
 }
 
 class PlanForTheDaySection {

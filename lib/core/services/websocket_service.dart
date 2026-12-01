@@ -9,26 +9,29 @@ class WebSocketService {
   final FlutterSecureStorage _storage;
   WebSocketChannel? _channel;
   final String _baseUrl;
-  
+
   final _messageController = StreamController<Map<String, dynamic>>.broadcast();
   Stream<Map<String, dynamic>> get messages => _messageController.stream;
 
-  WebSocketService(this._storage, {required String baseUrl}) : _baseUrl = baseUrl;
+  WebSocketService(this._storage, {required String baseUrl})
+    : _baseUrl = baseUrl;
 
   Future<void> connect({String? userId}) async {
     final token = await _storage.read(key: 'auth_token');
     final actualUserId = userId ?? await _storage.read(key: 'user_id');
-    
+
     if (token == null || actualUserId == null) {
       debugPrint('WebSocket: No auth token or user id found, cannot connect.');
       return;
     }
 
-    final wsUrl = Uri.parse('$_baseUrl/app/reverb-app-key?protocol=7&client=js&version=8.4.0-rc2&flash=false');
-    
+    final wsUrl = Uri.parse(
+      '$_baseUrl/app/reverb-app-key?protocol=7&client=js&version=8.4.0-rc2&flash=false',
+    );
+
     try {
       _channel = WebSocketChannel.connect(wsUrl);
-      
+
       _channel!.stream.listen(
         (message) {
           final data = jsonDecode(message);
@@ -47,7 +50,6 @@ class WebSocketService {
       // Authenticate the connection if needed by your specific Reverb setup
       // Subscribe to private user channel
       _subscribeToPrivateChannel(token, actualUserId);
-      
     } catch (e) {
       debugPrint('WebSocket Connection Exception: $e');
       _reconnect();
@@ -57,9 +59,9 @@ class WebSocketService {
   Future<void> _subscribeToPrivateChannel(String token, String userId) async {
     // In Laravel Reverb/Pusher, you must hit the /broadcasting/auth endpoint
     // to get an auth signature for private channels.
-    
-    final channelName = 'private-user.$userId'; 
-    
+
+    final channelName = 'private-user.$userId';
+
     try {
       final authUrl = Uri.parse('$_baseUrl/broadcasting/auth');
       final response = await http.post(
@@ -70,7 +72,8 @@ class WebSocketService {
           'Accept': 'application/json',
         },
         body: {
-          'socket_id': '12345.67890', // In production, parse this from the Pusher connection established event
+          'socket_id':
+              '12345.67890', // In production, parse this from the Pusher connection established event
           'channel_name': channelName,
         },
       );
@@ -78,17 +81,16 @@ class WebSocketService {
       if (response.statusCode == 200) {
         final authData = jsonDecode(response.body);
         final authSignature = authData['auth'];
-        
+
         final authMessage = {
           "event": "pusher:subscribe",
-          "data": {
-            "auth": authSignature,
-            "channel": channelName
-          }
+          "data": {"auth": authSignature, "channel": channelName},
         };
         send(authMessage);
       } else {
-        debugPrint('WebSocket Auth Failed: ${response.statusCode} - ${response.body}');
+        debugPrint(
+          'WebSocket Auth Failed: ${response.statusCode} - ${response.body}',
+        );
       }
     } catch (e) {
       debugPrint('WebSocket Auth Exception: $e');

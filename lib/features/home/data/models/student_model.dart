@@ -175,7 +175,6 @@ final class StudentModel {
     };
   }
 
-
   /// Converts this data model into a detailed [StudentDetailEntity].
   StudentDetailEntity toDetailEntity() {
     final timeParts = (availableTime ?? '00:00').split(':');

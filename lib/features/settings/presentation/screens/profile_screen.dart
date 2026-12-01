@@ -124,7 +124,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   : [
                       Padding(
                         padding: EdgeInsets.all(16.0),
-                        child: Center(child: Text(L10nStrings.AppStrings.noOtherActiveSessions)),
+                        child: Center(
+                          child: Text(
+                            L10nStrings.AppStrings.noOtherActiveSessions,
+                          ),
+                        ),
                       ),
                     ],
             ),

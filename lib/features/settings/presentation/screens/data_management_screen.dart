@@ -111,8 +111,14 @@ class DataManagementScreen extends StatelessWidget {
 
                 dividerColor: Colors.transparent,
                 tabs: [
-                  Tab(text: L10nStrings.AppStrings.exportTabLabel, icon: Icon(Icons.file_download_outlined)),
-                  Tab(text: L10nStrings.AppStrings.importTabLabel, icon: Icon(Icons.file_upload_outlined)),
+                  Tab(
+                    text: L10nStrings.AppStrings.exportTabLabel,
+                    icon: Icon(Icons.file_download_outlined),
+                  ),
+                  Tab(
+                    text: L10nStrings.AppStrings.importTabLabel,
+                    icon: Icon(Icons.file_upload_outlined),
+                  ),
                 ],
               ),
             ),
@@ -147,7 +153,11 @@ class _ExportDataViewState extends State<ExportDataView> {
       listener: (context, state) {
         if (state is SettingsLoadSuccess) {
           if (state.exportStatus == DataExportStatus.success) {
-            _showSnackBar(context, L10nStrings.AppStrings.dataExportSuccessMessage, Colors.green);
+            _showSnackBar(
+              context,
+              L10nStrings.AppStrings.dataExportSuccessMessage,
+              Colors.green,
+            );
             context.read<SettingsBloc>().add(SettingsImportExportResetStatus());
           } else if (state.exportStatus == DataExportStatus.failure) {
             _showSnackBar(
@@ -305,7 +315,9 @@ class _ExportDataViewState extends State<ExportDataView> {
                               ),
                             ),
                             SizedBox(width: 12),
-                            Text(L10nStrings.AppStrings.exportingInProgressText),
+                            Text(
+                              L10nStrings.AppStrings.exportingInProgressText,
+                            ),
                           ],
                         )
                       : Row(
@@ -536,7 +548,9 @@ class _ImportDataViewState extends State<ImportDataView> {
                               ),
                             ),
                             SizedBox(width: 12),
-                            Text(L10nStrings.AppStrings.importingInProgressText),
+                            Text(
+                              L10nStrings.AppStrings.importingInProgressText,
+                            ),
                           ],
                         )
                       : Row(

@@ -54,7 +54,7 @@ final class StudentSyncServiceImpl implements StudentSyncService {
     if (!await _networkInfo.isConnected) {
       print('[SyncService][Tracking] Skipped: No internet connection.');
     }
-    
+
     if (_isGlobalSyncInProgress || _syncingEntityIds.contains(syncKey)) {
       print(
         '[SyncService][Trackings] Skipped: Sync for $syncKey is already in progress or a global sync is active.',
@@ -85,7 +85,9 @@ final class StudentSyncServiceImpl implements StudentSyncService {
       if (localPlan != null &&
           localPlan.serverPlanId == '0' &&
           userProfile.assignedHalaqa.halaqaId != '0') {
-        print('[SyncService] Detected un-synced local plan. Uploading to server to overwrite default plan...');
+        print(
+          '[SyncService] Detected un-synced local plan. Uploading to server to overwrite default plan...',
+        );
         try {
           final serverPlan = await _remoteDataSource.createPlan(
             studentId: tenantId,
@@ -93,7 +95,9 @@ final class StudentSyncServiceImpl implements StudentSyncService {
             halaqahId: userProfile.assignedHalaqa.halaqaId,
           );
           await _localDataSource.upsertFollowUpPlans(serverPlan);
-          print('[SyncService] Local plan uploaded successfully. Server Plan ID: ${serverPlan.planId}');
+          print(
+            '[SyncService] Local plan uploaded successfully. Server Plan ID: ${serverPlan.planId}',
+          );
         } catch (e) {
           print('[SyncService] Failed to upload local plan: $e');
         }
@@ -108,7 +112,9 @@ final class StudentSyncServiceImpl implements StudentSyncService {
     } on CacheException catch (e) {
       print('[SyncService][Trackings] Cache Error: ${e.message}');
     } on ServerException catch (e) {
-      print('[SyncService][Trackings] Server Error: ${e.message} (Code: ${e.statusCode})');
+      print(
+        '[SyncService][Trackings] Server Error: ${e.message} (Code: ${e.statusCode})',
+      );
       // If code is 401, we might want to trigger a logout, but for now we just log it.
     } catch (e) {
       print(

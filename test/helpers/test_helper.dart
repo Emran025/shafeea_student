@@ -126,6 +126,7 @@ class MockSuggestUsernameUseCase extends Mock
     implements SuggestUsernameUseCase {}
 
 class MockCheckUsernameUseCase extends Mock implements CheckUsernameUseCase {}
+
 class MockGetSchoolsUseCase extends Mock implements GetSchoolsUseCase {}
 
 // ============================================================================
@@ -142,6 +143,7 @@ class MockStudentLocalDataSource extends Mock
 class MockDeleteStudentUseCase extends Mock implements DeleteStudentUseCase {}
 
 class MockGetPlanForTheDay extends Mock implements GetPlanForTheDay {}
+
 class MockSaveStudentPlan extends Mock implements SaveStudentPlan {}
 
 class MockGetStudentById extends Mock implements GetStudentById {}

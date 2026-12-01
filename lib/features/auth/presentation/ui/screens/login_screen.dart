@@ -197,11 +197,7 @@ class _LogInScreenState extends State<LogInScreen> {
             ),
           ),
           SizedBox(height: 16),
-          Divider(
-            color: AppColors.lightCream12,
-            endIndent: 40,
-            indent: 40,
-          ),
+          Divider(color: AppColors.lightCream12, endIndent: 40, indent: 40),
           SizedBox(height: 16),
         ],
       ),
@@ -296,7 +292,9 @@ class _LogInScreenState extends State<LogInScreen> {
                             validator: (val) {
                               final value = val?.trim() ?? '';
                               if (value.isEmpty) {
-                                return L10nStrings.AppStrings.enterEmailOrUsername;
+                                return L10nStrings
+                                    .AppStrings
+                                    .enterEmailOrUsername;
                               }
                               if (value.contains('@')) {
                                 return value.contains('.')
@@ -304,7 +302,9 @@ class _LogInScreenState extends State<LogInScreen> {
                                     : L10nStrings.AppStrings.invalidEmail;
                               }
                               if (value.length >= 3) return null;
-                              return L10nStrings.AppStrings.invalidEmailOrUsername;
+                              return L10nStrings
+                                  .AppStrings
+                                  .invalidEmailOrUsername;
                             },
                             decoration: _inputDecoration(
                               L10nStrings.AppStrings.emailOrUsername,
@@ -333,7 +333,9 @@ class _LogInScreenState extends State<LogInScreen> {
                               if (state.status == LogInStatus.success) {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                    content: Text(L10nStrings.AppStrings.loggedIn),
+                                    content: Text(
+                                      L10nStrings.AppStrings.loggedIn,
+                                    ),
                                   ),
                                 );
                                 context.go('/splash');
@@ -341,7 +343,10 @@ class _LogInScreenState extends State<LogInScreen> {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(
-                                      state.failure?.message ?? L10nStrings.AppStrings.somethingWentWrong,
+                                      state.failure?.message ??
+                                          L10nStrings
+                                              .AppStrings
+                                              .somethingWentWrong,
                                     ),
                                   ),
                                 );
@@ -364,8 +369,7 @@ class _LogInScreenState extends State<LogInScreen> {
                             onPressed: () {
                               Navigator.of(context).push(
                                 MaterialPageRoute(
-                                  builder: (context) =>
-                                      ForgetPasswordScreen(),
+                                  builder: (context) => ForgetPasswordScreen(),
                                 ),
                               );
                             },

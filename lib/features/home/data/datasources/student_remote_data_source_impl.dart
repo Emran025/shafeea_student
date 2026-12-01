@@ -169,10 +169,7 @@ final class StudentRemoteDataSourceImpl implements StudentRemoteDataSource {
     final String path = EndPoint.createPlan.replaceAll('{id}', studentId);
     final Map<String, dynamic> body = plan.toJsonForApi(halaqahId);
 
-    final responseJson = await _apiConsumer.post(
-      path,
-      data: body,
-    );
+    final responseJson = await _apiConsumer.post(path, data: body);
 
     if (responseJson is! Map<String, dynamic>) {
       throw const FormatException(

@@ -13,20 +13,14 @@ import '../../../home/presentation/ui/widgets/base_bar_chart.dart';
 class StudentErrorAnalysisChart extends StatelessWidget {
   final ChartTile tile;
 
-  StudentErrorAnalysisChart({
-    super.key,
-    required this.tile,
-  });
+  StudentErrorAnalysisChart({super.key, required this.tile});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => sl<ErrorAnalysisChartBloc>()
-        ..add(
-          LoadErrorAnalysisChartData(
-            filter: ChartFilter(),
-          ),
-        ),
+      create: (context) =>
+          sl<ErrorAnalysisChartBloc>()
+            ..add(LoadErrorAnalysisChartData(filter: ChartFilter())),
       child: BlocBuilder<ErrorAnalysisChartBloc, ErrorAnalysisChartState>(
         builder: (context, state) {
           return Container(
@@ -178,7 +172,12 @@ class StudentErrorAnalysisChart extends StatelessWidget {
                     label: L10nStrings.AppStrings.timePeriodLabel,
                     value: currentFilter.timePeriod,
                     items: ['week', 'month', 'quarter', 'year'],
-                    labels: [L10nStrings.AppStrings.weekLabel, L10nStrings.AppStrings.timeRangeMonth, L10nStrings.AppStrings.timeRangeQuarter, L10nStrings.AppStrings.timeRangeYear],
+                    labels: [
+                      L10nStrings.AppStrings.weekLabel,
+                      L10nStrings.AppStrings.timeRangeMonth,
+                      L10nStrings.AppStrings.timeRangeQuarter,
+                      L10nStrings.AppStrings.timeRangeYear,
+                    ],
                     onChanged: (value) {
                       context.read<ErrorAnalysisChartBloc>().add(
                         UpdateErrorAnalysisChartFilter(
@@ -195,7 +194,12 @@ class StudentErrorAnalysisChart extends StatelessWidget {
                     label: L10nStrings.AppStrings.memorizationRange,
                     value: currentFilter.quantityUnit,
                     items: ['page', 'hizb', 'juz', 'full_quran'],
-                    labels: [L10nStrings.AppStrings.unitPage, L10nStrings.AppStrings.unitHizb, L10nStrings.AppStrings.unitJuz, L10nStrings.AppStrings.unitEntireMushaf],
+                    labels: [
+                      L10nStrings.AppStrings.unitPage,
+                      L10nStrings.AppStrings.unitHizb,
+                      L10nStrings.AppStrings.unitJuz,
+                      L10nStrings.AppStrings.unitEntireMushaf,
+                    ],
                     onChanged: (value) {
                       context.read<ErrorAnalysisChartBloc>().add(
                         UpdateErrorAnalysisChartFilter(
@@ -213,7 +217,11 @@ class StudentErrorAnalysisChart extends StatelessWidget {
                   label: L10nStrings.AppStrings.trackingTypeLabel,
                   value: currentFilter.trackingType,
                   items: ['memorization', 'review', 'recitation'],
-                  labels: [L10nStrings.AppStrings.trackingMemorization, L10nStrings.AppStrings.trackingReview, L10nStrings.AppStrings.trackingRecitation],
+                  labels: [
+                    L10nStrings.AppStrings.trackingMemorization,
+                    L10nStrings.AppStrings.trackingReview,
+                    L10nStrings.AppStrings.trackingRecitation,
+                  ],
                   onChanged: (value) {
                     context.read<ErrorAnalysisChartBloc>().add(
                       UpdateErrorAnalysisChartFilter(

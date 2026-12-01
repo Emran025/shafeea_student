@@ -44,10 +44,7 @@ class SettingsRemoteDataSourceImpl implements SettingsRemoteDataSource {
     // The 'user' object is parsed using the existing UserModel from the Auth feature.
 
     final data = userResponseJson['data'] ?? {};
-    final user = UserModel.fromJson(
-      data['user'] ?? {},
-      
-    );
+    final user = UserModel.fromJson(data['user'] ?? {});
     // The 'active_sessions' list is parsed by mapping each JSON object
     // to a UserSessionModel.
     // If the code reaches here, the request was successful (status 2xx).

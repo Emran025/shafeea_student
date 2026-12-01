@@ -10,14 +10,17 @@ import 'package:injectable/injectable.dart';
 
 /// Updates the user's preference for receiving push notifications.
 @lazySingleton
-class SetNotificationsPreference implements UseCase<void, SetNotificationsPreferenceParams> {
+class SetNotificationsPreference
+    implements UseCase<void, SetNotificationsPreferenceParams> {
   final SettingsRepository _repository;
 
   SetNotificationsPreference(this._repository);
 
   /// Executes the use case to persist the notification preference.
   @override
-  Future<Either<Failure, void>> call(SetNotificationsPreferenceParams params) async {
+  Future<Either<Failure, void>> call(
+    SetNotificationsPreferenceParams params,
+  ) async {
     return await _repository.setNotificationsPreference(params.isEnabled);
   }
 }

@@ -5,20 +5,17 @@ import 'package:shafeea/core/error/failures.dart';
 import '../../presentation/view_models/factories/follow_up_report_factory.dart';
 import '../../presentation/view_models/follow_up_report_bundle_entity.dart';
 import '../repositories/tracking_repository.dart';
+
 // ... (imports)
 
 @lazySingleton
-class GenerateFollowUpReportUseCase
-    {
+class GenerateFollowUpReportUseCase {
   final TrackingRepository _repository;
   final FollowUpReportFactory _factory;
 
   GenerateFollowUpReportUseCase(this._repository, this._factory);
 
-  
-  Future<Either<Failure, FollowUpReportBundleEntity>> call(
-   
-  ) async {
+  Future<Either<Failure, FollowUpReportBundleEntity>> call() async {
     print("===== USE CASE: START =====");
     print("USE CASE: Fetching plan for student");
     final planResult = await _repository.getFollowUpPlan();

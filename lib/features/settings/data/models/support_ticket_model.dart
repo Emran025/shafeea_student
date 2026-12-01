@@ -8,10 +8,7 @@ class SupportTicketModel extends Equatable {
   final String subject;
   final String body;
 
-  const SupportTicketModel({
-    required this.subject,
-    required this.body,
-  });
+  const SupportTicketModel({required this.subject, required this.body});
 
   factory SupportTicketModel.fromJson(Map<String, dynamic> json) =>
       _$SupportTicketModelFromJson(json);

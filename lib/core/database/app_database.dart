@@ -573,9 +573,7 @@ class AppDatabase {
     // v1 → v2: Added `username` column to the users table and a covering index
     //          to support efficient username-based API queries.
     if (oldVersion < 2) {
-      await db.execute(
-        'ALTER TABLE $_kUsersTable ADD COLUMN username TEXT',
-      );
+      await db.execute('ALTER TABLE $_kUsersTable ADD COLUMN username TEXT');
       // SQLite does not allow adding a UNIQUE constraint via ALTER TABLE,
       // so we create a unique index instead — semantically equivalent.
       await db.execute(

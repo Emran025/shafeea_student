@@ -11,7 +11,7 @@ class SaveStudentPlan {
   final StudentRepository repository;
 
   SaveStudentPlan(this.repository);
- 
+
   Future<Either<Failure, FollowUpPlanEntity>> call(
     FollowUpPlanEntity student,
   ) async {

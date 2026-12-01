@@ -3,7 +3,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:shafeea/features/auth/domain/entities/user_entity.dart';
 
-
 /// Represents the successful result of an authentication operation in the domain layer.
 ///
 /// This is a pure, immutable business object that aggregates the authenticated

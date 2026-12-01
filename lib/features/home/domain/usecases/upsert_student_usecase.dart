@@ -7,12 +7,11 @@ import '../entities/student_entity.dart';
 import '../repositories/student_repository.dart';
 
 @lazySingleton
-class UpsertStudent  {
+class UpsertStudent {
   final StudentRepository repository;
 
   UpsertStudent(this.repository);
 
- 
   Future<Either<Failure, StudentDetailEntity>> call(
     StudentDetailEntity student,
   ) async {

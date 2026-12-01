@@ -57,10 +57,7 @@ class _MistakesListState extends State<MistakesList> {
 
         // Condition 1: If loading, show progress indicator.
         if (isLoading) {
-          return Center(
-            heightFactor: 3,
-            child: CircularProgressIndicator(),
-          );
+          return Center(heightFactor: 3, child: CircularProgressIndicator());
         }
 
         if (mistakes.isNotEmpty) {
